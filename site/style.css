@@ -212,3 +212,4 @@ html:not(.dark-mode) .tela img.so-escuro { display: none; }
   .tabela th, .tabela td { padding: 0.55rem 0.5rem; }
   .tabela th[scope="row"], .tabela thead th:first-child { min-width: 0; width: 6rem; }
 }
+.tabela thead th a { display: inline-flex; align-items: center; min-height: 2.75rem; }

@@ -63,9 +63,9 @@ def cabeca(p):
 {script("lang")}
 <meta name="description" content="{html.escape(p.desc)}">
 <link rel="canonical" href="{url}">{alt}
-<link rel="icon" href="/img/favicon.png" type="image/png">
+<link rel="icon" href="/favicon.ico" sizes="any">
 <meta property="og:type" content="website"><meta property="og:title" content="{html.escape(p.titulo)}"><meta property="og:description" content="{html.escape(p.desc)}">
-<meta property="og:image" content="https://{DOMINIO}/img/og.jpg"><meta property="og:url" content="{url}">
+<meta property="og:image" content="https://{DOMINIO}/img/og.webp"><meta property="og:url" content="{url}">
 <link rel="stylesheet" href="{com_versao("/style.css")}">
 </head>
 <body>

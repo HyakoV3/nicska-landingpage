@@ -72,9 +72,12 @@ async function percorrer(av, foto) {
   await foto("splits");
   await toca(`document.querySelector('#hist-aba-comparar').click()`);
   await foto("comparar");
-  await toca(`document.querySelectorAll('[role=tab]')[0].click()`);
-  await toca(`document.querySelector('a[href="/ajustes"]').click()`);
-  await espera(2000);
+  // Os Ajustes partem do app reaberto, e só são fotografados se a página é mesmo a deles.
+  const novo = await abrir();
+  await novo(`document.querySelector('a[href="/ajustes"]').click()`);
+  await espera(4000);
+  const onde = await novo("location.pathname");
+  if (onde !== "/ajustes") throw new Error(`não abriu os Ajustes (está em ${onde})`);
   await foto("ajustes");
 }
 
@@ -91,6 +94,9 @@ try {
   await primeira(`document.querySelector('a[href="/ajustes"]').click()`);
   await espera(3000);
   await primeira(`document.querySelector('.aviso button')?.click()`);
+  await espera(1000);
+  // Idem o "pouca memória" do emulador: o último botão é o "Agora não".
+  await primeira(`[...document.querySelectorAll('.aviso button')].at(-1)?.click()`);
   await espera(1000);
   for (const [idioma, etiqueta] of Object.entries(IDIOMAS)) {
     for (const [tema, noite] of Object.entries(TEMAS)) {

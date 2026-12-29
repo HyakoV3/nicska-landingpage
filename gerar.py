@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 import svgs
+from comparativo import APPS, CONSULTA, LINHAS, PLAY, TEXTOS
 from site_conteudo import T
 from site_markdown import md_para_html
 
@@ -80,7 +81,7 @@ def topo(p):
     )
     return f"""<header class="topbar">
 <a href="{t['base']}" class="brand"><img src="/img/logo.webp" alt="" class="brand-mark" width="36" height="36"><span>Nicska</span></a>
-<nav class="topbar-nav" aria-label="Nicska"><a href="{t['base']}#recursos">{t['nav_rec']}</a><a href="{t['base']}#telas">{t['nav_telas']}</a><a href="{t['caminho_priv']}">{t['priv_t']}</a><span class="lang" role="group" aria-label="{t['lang_rotulo']}">{idiomas}</span></nav>
+<nav class="topbar-nav" aria-label="Nicska"><a href="{t['base']}#recursos">{t['nav_rec']}</a><a href="{t['base']}#telas">{t['nav_telas']}</a><a href="{t['base']}#comparativo">{TEXTOS[p.idioma]['nav']}</a><a href="{t['caminho_priv']}">{t['priv_t']}</a><span class="lang" role="group" aria-label="{t['lang_rotulo']}">{idiomas}</span></nav>
 </header>
 <button id="theme-toggle" class="theme-toggle" type="button" aria-label="{t['tema_aria']}" title="{t['tema_claro']}">{svgs.PARA_CLARO}{svgs.PARA_ESCURO}</button>
 """
@@ -156,13 +157,35 @@ def carrossel(idioma):
 """
 
 
+def tabela_comparativa(idioma):
+    """Os critérios nas linhas e os apps nas colunas; o nome de cada concorrente leva à fonte."""
+    c = TEXTOS[idioma]
+    nomes = "".join(f'<th scope="col">{html.escape(n)}</th>' if not pacote else f'<th scope="col"><a href="{PLAY}{pacote}" rel="noopener">{html.escape(n)}</a></th>' for n, pacote in APPS)
+    linhas = "".join(
+        f'<tr><th scope="row">{c["linhas"][chave]}</th>' + "".join(f"<td>{html.escape(c['frases'][v])}</td>" for v in valores) + "</tr>\n"
+        for chave, valores in LINHAS
+    )
+    return f"""<section class="section" id="comparativo"><h2>{c['titulo']}</h2><p class="hero-sub centro">{html.escape(c['intro'])}</p>
+<div class="tabela-rolagem" role="region" aria-label="{c['faixa']}" tabindex="0"><table class="tabela">
+<thead><tr><th scope="col">{c['criterio']}</th>{nomes}</tr></thead>
+<tbody>
+{linhas}</tbody>
+</table></div>
+<p class="note centro">{html.escape(c['nota'].format(data=CONSULTA[idioma]))}<a href="mailto:{EMAIL}">{EMAIL}</a></p></section>
+"""
+
+
+def apoio(t):
+    botoes = f'<a class="btn primary" href="{SPONSORS}" rel="noopener">{t["apoio_btn"]}</a><a class="btn" href="{REPO}/blob/main/CONTRIBUTING.md" rel="noopener">{t["apoio_codigo"]}</a>'
+    return f'<section class="section centro" id="apoio"><h2>{t["h_apoio"]}</h2><p class="hero-sub">{html.escape(t["apoio"])}</p><div class="cta">{botoes}</div></section>\n'
+
+
 def pagina(idioma):
     t = T[idioma]
     p = Pagina(idioma, t["titulo"], t["desc"], "base")
     return cabeca(p) + topo(p) + f"""<main>
-{heroi(t)}{recursos(t)}{carrossel(idioma)}<section class="section centro"><h2>{t['h_priv']}</h2><p class="hero-sub">{html.escape(t['priv'])} <a href="{t['caminho_priv']}">{t['priv_link']}</a>.</p></section>
-<section class="section centro"><h2>{t['h_apoio']}</h2><p class="hero-sub">{html.escape(t['apoio'])}</p><div class="cta"><a class="btn" href="{SPONSORS}" rel="noopener">{t['apoio_btn']}</a></div></section>
-<p class="note centro">{html.escape(t['aviso'])}</p>
+{heroi(t)}{recursos(t)}{carrossel(idioma)}{tabela_comparativa(idioma)}<section class="section centro"><h2>{t['h_priv']}</h2><p class="hero-sub">{html.escape(t['priv'])} <a href="{t['caminho_priv']}">{t['priv_link']}</a>.</p></section>
+{apoio(t)}<p class="note centro">{html.escape(t['aviso'])}</p>
 </main>
 """ + rodape(p, ("theme", "carousel"))
 

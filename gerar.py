@@ -114,7 +114,6 @@ def heroi(t):
 <h1>{html.escape(t['tag'])}</h1>
 <p class="hero-sub">{html.escape(t['sub'])}</p>
 <div class="cta">{botoes}</div>
-<p class="note">Nicska, {t['pron']}</p>
 </section>
 """
 

@@ -10,7 +10,7 @@ from unittest import mock
 import gerar
 
 RAIZ = Path(__file__).resolve().parent
-GERADOS = ["style.css", "index.html", "en/index.html", "es/index.html", "privacidade/index.html", "en/privacy/index.html",
+GERADOS = ["index.html", "en/index.html", "es/index.html", "privacidade/index.html", "en/privacy/index.html",
            "es/privacidad/index.html", "robots.txt", "sitemap.xml"]
 
 
@@ -22,6 +22,10 @@ class TesteGerar(unittest.TestCase):
             self.assertEqual(sorted(str(p.relative_to(tmp)) for p in Path(tmp).rglob("*") if p.is_file()), sorted(GERADOS))
             for nome in GERADOS:
                 self.assertEqual((Path(tmp) / nome).read_bytes(), (RAIZ / "site" / nome).read_bytes(), nome)
+
+    def test_sem_px_no_estilo_nem_no_javascript(self):
+        for arquivo in [RAIZ / "site" / "style.css", *(RAIZ / "site" / "js").glob("*.js")]:
+            self.assertNotRegex(arquivo.read_text(encoding="utf-8"), r"\dpx\b", arquivo.name)
 
     def test_botao_da_loja_publicada(self):
         with mock.patch.dict(gerar.LOJAS, {"play": "https://play.example/x"}):

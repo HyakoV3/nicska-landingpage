@@ -31,7 +31,7 @@ Al grabar audio o video en el campo de tiro, otras personas pueden aparecer o se
 La app no recoge datos de nadie. El tema (tiro deportivo) está dirigido a adultos.
 
 ## Este sitio
-nicska.app no usa cookies, anuncios ni herramientas de análisis. Como cualquier servidor, el nuestro registra la dirección IP, la fecha y la página pedida, para seguridad y diagnóstico.
+nicska.app no usa cookies, anuncios ni herramientas de análisis. Su navegador guarda solo el tema (claro u oscuro) y el idioma que elija. Como cualquier servidor, el nuestro registra la dirección IP, la fecha y la página pedida, para seguridad y diagnóstico.
 
 ## Contacto y cambios
 Dudas o pedidos: <contato@nicska.app>. Los problemas de la app también pueden informarse en <https://github.com/HyakoV3/nicska/issues> (sin datos personales). Los cambios en esta política aparecen en esta página, con la fecha arriba.

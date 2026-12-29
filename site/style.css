@@ -1,28 +1,202 @@
-:root{color-scheme:dark;--fundo:#14181F;--sup:#1d232d;--borda:#2e3744;--texto:#F2F2F2;--suave:#aab4c2;--acento:#FF746D;--botao:#C92B31}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--fundo);color:var(--texto);font:1rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:var(--acento)}a:focus-visible,.btn:focus-visible{outline:.1875rem solid var(--acento);outline-offset:.1875rem}
-.wrap{max-width:60rem;margin:0 auto;padding:0 1.25rem}
-.top{display:flex;justify-content:flex-end;padding:1rem 0;font-size:.9rem;color:var(--suave)}
-.hero{display:grid;gap:2rem;align-items:center;padding:1.5rem 0 3rem;grid-template-columns:1fr}
-@media(min-width:48rem){.hero{grid-template-columns:1.2fr .8fr;padding:3rem 0 4rem}}
-.hero img{width:100%;height:auto;aspect-ratio:1;max-width:18rem;justify-self:center;border-radius:22%;box-shadow:0 1.5rem 3rem rgba(0,0,0,.5)}
-h1{font-size:clamp(2.6rem,8vw,4.2rem);line-height:1;margin:0}
-.pron{color:var(--suave);margin:.35rem 0 1.25rem}
-.tag{font-size:clamp(1.3rem,3.5vw,1.8rem);font-weight:650;line-height:1.25;margin:0 0 .75rem}
-.sub{color:var(--suave);font-size:1.1rem;margin:0 0 1.5rem}
-.btns{display:flex;flex-wrap:wrap;gap:.75rem}
-.btn{display:inline-flex;flex-direction:column;justify-content:center;min-height:3rem;padding:.55rem 1.25rem;border-radius:.75rem;border:.0625rem solid var(--borda);background:var(--sup);color:var(--texto);text-decoration:none;font-weight:650;line-height:1.2}
-.btn small{font-weight:500;font-size:.8rem;color:var(--suave)}
-.btn.primario{background:var(--botao);border-color:var(--botao);color:#fff}.btn.primario small{color:#ffd9d7}
-.btn[aria-disabled=true]{opacity:.7;cursor:default}
-section{padding:2.5rem 0;border-top:.0625rem solid var(--borda)}
-h2{font-size:1.6rem;margin:0 0 1.5rem}
-.grade{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
-.card{background:var(--sup);border:.0625rem solid var(--borda);border-radius:.9rem;padding:1.1rem 1.2rem}
-.card h3{margin:0 0 .4rem;font-size:1.1rem}.card p{margin:0;color:var(--suave)}
-.aviso{font-size:.9rem;color:var(--suave)}
-.telas{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));margin:0;padding:0;list-style:none}
-.telas img{width:100%;height:auto;border-radius:.9rem;border:.0625rem solid var(--borda)}.telas span{display:block;margin-top:.4rem;font-size:.9rem;color:var(--suave)}
-footer{border-top:.0625rem solid var(--borda);padding:1.5rem 0 2.5rem;color:var(--suave);font-size:.9rem;display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;justify-content:space-between}
-.doc{max-width:46rem;padding:1rem 0 3rem}.doc h1{font-size:2rem;margin-bottom:1rem}.doc h2{font-size:1.3rem;margin:2rem 0 .5rem}.doc li{margin:.25rem 0}
+/* O mesmo desenho do site do Biblioteca Musical: :root guarda o tema claro e a classe .dark-mode no <html> sobrepõe o escuro (o padrão,
+   aplicado por js/theme-init.js antes da pintura). As cores são as do app Nicska. */
+:root {
+  --bg: #f7f8fa;
+  --bg-raised: #ffffff;
+  --border: #d8dee7;
+  --text: #14181f;
+  --text-dim: #526173;
+  --link: #b3232a;
+  --gold: #b3232a;
+  --botao: #c92b31;
+  --radius: 0.75rem;
+  --max-width: 60rem;
+}
+
+html.dark-mode {
+  --bg: #14181f;
+  --bg-raised: #1d232d;
+  --border: #2e3744;
+  --text: #f2f2f2;
+  --text-dim: #aab4c2;
+  --link: #ff746d;
+  --gold: #ff746d;
+}
+
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+html.dark-mode { color-scheme: dark; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, button:focus-visible { outline: 0.1875rem solid var(--link); outline-offset: 0.125rem; }
+
+h1, h2, h3 { line-height: 1.2; margin: 0 0 0.5em; }
+
+.topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  max-width: var(--max-width); margin: 0 auto; padding: 1.25rem 1rem; padding-right: 4.5rem;
+}
+.brand { display: flex; align-items: center; gap: 0.625rem; color: var(--text); font-weight: 600; font-size: 1.05rem; }
+.brand:hover { text-decoration: none; }
+.brand-mark { display: block; border-radius: 0.5rem; }
+.topbar-nav { display: flex; align-items: center; gap: 1.375rem; font-size: 0.95rem; }
+.topbar-nav a { color: var(--text-dim); }
+.topbar-nav a:hover { color: var(--link); }
+.topbar-nav .lang { display: inline-flex; gap: 0.5rem; }
+.topbar-nav .lang a[aria-current="true"] { color: var(--text); font-weight: 700; }
+
+.theme-toggle {
+  position: fixed; top: 1rem; right: 1rem; z-index: 1000;
+  display: flex; align-items: center; justify-content: center;
+  width: 2.75rem; height: 2.75rem; padding: 0;
+  border: 0.15rem dashed currentColor; border-radius: 50%;
+  background: transparent; color: var(--text); cursor: pointer; transition: background 0.2s;
+}
+.theme-toggle:hover { background: rgba(128, 128, 128, 0.15); }
+.theme-toggle .icon-to-light { display: none; }
+.theme-toggle .icon-to-dark { display: block; }
+html.dark-mode .theme-toggle .icon-to-light { display: block; }
+html.dark-mode .theme-toggle .icon-to-dark { display: none; }
+
+main { max-width: var(--max-width); margin: 0 auto; padding: 0 1rem; }
+
+.hero { text-align: center; padding: 3rem 0 4rem; }
+.hero-mark { width: 11.25rem; height: 11.25rem; margin-bottom: 1.5rem; border-radius: 2.25rem; }
+/* Uma linha quando cabe; em telas estreitas o título quebra. */
+.hero h1 { font-size: clamp(1.6rem, 4.5vw, 2.5rem); text-wrap: balance; margin-inline: auto; }
+.hero-sub { color: var(--text-dim); max-width: 56ch; margin: 1rem auto 0; font-size: 1.08rem; }
+.cta { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: center; margin-top: 1.75rem; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0 1.375rem;
+  border-radius: var(--radius); border: 0.0625rem solid var(--border); background: var(--bg-raised); color: var(--text); font-weight: 600;
+}
+.btn:hover { text-decoration: none; border-color: var(--link); }
+.btn.primary { background: var(--botao); border-color: var(--botao); color: #fff; }
+.btn small { margin-right: 0.45rem; font-weight: 500; opacity: 0.8; }
+.btn[aria-disabled="true"] { opacity: 0.7; }
+.note { color: var(--text-dim); font-size: 0.9rem; margin-top: 0.875rem; }
+
+.section { padding: 3rem 0 3.5rem; border-top: 0.0625rem solid var(--border); }
+.section h2 { text-align: center; font-size: 1.6rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15.625rem, 1fr)); gap: 1.25rem; margin-top: 2rem; }
+/* O ícone e o título (h3) ficam na mesma linha: o h3 é bloco e quebraria para baixo do ícone, então o cartão é uma grade de duas colunas e o texto ocupa as duas. */
+.card { display: grid; grid-template-columns: auto 1fr; align-items: center; align-content: start; column-gap: 0.75rem; background: var(--bg-raised); border: 0.0625rem solid var(--border); border-radius: var(--radius); padding: 1.25rem; }
+.card h3 { margin: 0; font-size: 1rem; color: var(--gold); }
+.card p { grid-column: 1 / -1; margin: 0.75rem 0 0; color: var(--text-dim); font-size: 0.95rem; }
+
+
+.prose { max-width: 72ch; margin: 0 auto; padding: 1.5rem 0 4rem; }
+.prose h1 { font-size: clamp(1.7rem, 3.5vw, 2.3rem); }
+.prose h2 { font-size: 1.25rem; margin-top: 2em; color: var(--gold); }
+.prose p, .prose li { color: var(--text); }
+.prose .meta { color: var(--text-dim); font-size: 0.92rem; }
+.prose ul { padding-left: 1.2rem; }
+.prose li { margin: 0.4em 0; }
+.prose code { background: var(--bg-raised); border: 0.0625rem solid var(--border); border-radius: 0.25rem; padding: 0.1em 0.4em; font-size: 0.9em; }
+
+.footer {
+  max-width: var(--max-width); margin: 0 auto; padding: 1.75rem 1rem 3rem; border-top: 0.0625rem solid var(--border);
+  color: var(--text-dim); font-size: 0.9rem; display: flex; flex-direction: column; align-items: center; gap: 0.875rem; text-align: center;
+}
+.footer-aviso { margin: 0; max-width: 62ch; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.375rem; justify-content: center; }
+
+@media (max-width: 32.5rem) {
+  .topbar { flex-wrap: wrap; }
+  .topbar-nav { flex-wrap: wrap; gap: 0 0.875rem; font-size: 0.85rem; }
+  .topbar-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .hero { padding: 2rem 0 3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body, .theme-toggle { transition: none; }
+}
+.centro { text-align: center; }
+
+/* Aviso de idioma (js/lang.js): uma faixa discreta no topo, sem redirecionar. */
+.lang-aviso {
+  display: flex; align-items: center; justify-content: center; gap: 0.75rem;
+  padding: 0.625rem 4.5rem 0.625rem 1rem; background: var(--bg-raised); border-bottom: 0.0625rem solid var(--border);
+  font-size: 0.95rem;
+}
+.lang-aviso a { font-weight: 600; }
+.lang-aviso-fechar {
+  min-width: 2.75rem; min-height: 2.75rem; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; color: var(--text-dim); font-size: 1.4rem; line-height: 1; cursor: pointer;
+}
+.lang-aviso-fechar:hover { background: rgba(128, 128, 128, 0.15); color: var(--text); }
+
+
+
+/* Carrossel de capturas: clone do Carousel do PrimeVue v4 (mesmos nomes de classe p-carousel-*; js/carousel.js).
+   Sem JavaScript, o viewport vira uma faixa com rolagem horizontal. */
+.p-carousel { display: flex; flex-direction: column; margin-top: 1.5rem; }
+.p-carousel-content { display: flex; flex-direction: row; gap: 0.25rem; }
+.p-carousel-viewport { width: 100%; overflow-x: auto; scroll-snap-type: x proximity; }
+.p-carousel-viewport:focus-visible { outline: 0.1875rem solid var(--link); outline-offset: 0.125rem; }
+.p-carousel-item-list { display: flex; flex-direction: row; width: 100%; }
+.p-carousel-item { display: block; flex: 0 0 auto; width: 16.25rem; padding: 0 0.5rem; scroll-snap-align: center; }
+.tela { margin: 0; display: flex; justify-content: center; }
+.tela img { display: block; width: 100%; max-width: 15rem; height: auto; aspect-ratio: 9 / 16; border: 0.0625rem solid var(--border); border-radius: 1.25rem; background: var(--bg-raised); }
+
+/* Com JavaScript (a classe é posta pelo carousel.js): o viewport corta e a lista anda com transform; --n itens visíveis. */
+.p-carousel-js .p-carousel-viewport { overflow: hidden; scroll-snap-type: none; }
+.p-carousel-js .p-carousel-item-list { transition: transform 0.45s ease; will-change: transform; }
+.p-carousel-js .p-carousel-item { width: auto; flex: 0 0 calc(100% / var(--n, 3)); scroll-snap-align: none; }
+.p-carousel-prev-button, .p-carousel-next-button {
+  align-self: center; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; padding: 0;
+  border: 0; border-radius: 50%; background: transparent; color: var(--text-dim); cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.p-carousel-prev-button:hover, .p-carousel-next-button:hover { background: rgba(128, 128, 128, 0.18); color: var(--text); }
+.p-carousel-prev-button[hidden], .p-carousel-next-button[hidden], .p-carousel-indicator-list[hidden] { display: none; }
+.p-carousel-prev-button:focus-visible, .p-carousel-next-button:focus-visible, .p-carousel-indicator-button:focus-visible,
+.p-carousel-pause:focus-visible { outline: 0.1875rem solid var(--link); outline-offset: 0.125rem; }
+
+.p-carousel-footer { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; }
+.p-carousel-indicator-list { display: flex; flex-direction: row; justify-content: center; align-items: center; flex-wrap: wrap; gap: 0.75rem; padding: 1rem 0.5rem; margin: 0; list-style: none; }  /* passo de 1,5rem (1,5rem) entre os centros: alvo mínimo do WCAG 2.5.8 */
+.p-carousel-indicator-button {
+  display: flex; width: 0.75rem; height: 0.5rem; padding: 0; margin: 0; border: 0; border-radius: var(--radius);
+  background: var(--text-dim); opacity: 0.8; cursor: pointer; transition: background-color 0.2s, opacity 0.2s, width 0.2s;
+  position: relative;
+}
+.p-carousel-indicator-button::before { content: ""; position: absolute; inset: -1.25rem -0.375rem; }
+.p-carousel-indicator-button:hover { opacity: 1; }
+.p-carousel-indicator-active .p-carousel-indicator-button { background: var(--link); opacity: 1; width: 1.5rem; }
+.p-carousel-pause {
+  display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; padding: 0;
+  border: 0; border-radius: 50%; background: transparent; color: var(--text-dim); cursor: pointer;
+}
+.p-carousel-pause[hidden] { display: none; }
+.p-carousel-contador { padding: 0 0.75rem; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+.p-carousel-contador[hidden] { display: none; }
+/* Com 19 a 21 telas, as bolinhas só cabem com alvo de toque decente em telas largas; abaixo disso vale o contador. */
+@media (max-width: 47.4375rem) { .p-carousel-indicator-list { display: none; } }
+@media (min-width: 47.5rem) { .p-carousel-contador { display: none; } }
+.p-carousel-pause:hover { background: rgba(128, 128, 128, 0.18); color: var(--text); }
+@media (max-width: 32.5rem) { .p-carousel-prev-button, .p-carousel-next-button { width: 2.75rem; height: 2.75rem; } }
+@media (prefers-reduced-motion: reduce) { .p-carousel-js .p-carousel-item-list { transition: none; } }
+
+/* Tema: com as duas versões, a do tema atual aparece (a classe dark-mode vem do theme-init.js, antes da pintura). */
+/* A especificidade precisa vencer a de ".tela img" (que põe display: block). */
+.tela img.so-claro { display: none; }
+html:not(.dark-mode) .tela img.so-claro { display: block; }
+html:not(.dark-mode) .tela img.so-escuro { display: none; }
+
+/* Ícones inline (Lucide e Simple Icons, via icones/subset.json). Herdam a cor do texto. */
+.icone { flex: none; }
+.card-icone { display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; border-radius: 0.75rem; background: rgba(128, 128, 128, 0.12); color: var(--gold); }
+.card-icone .icone { width: 1.4rem; height: 1.4rem; }
+.icone-btn { margin-right: 0.55rem; width: 1.2rem; height: 1.2rem; }
+.icone-link { margin-right: 0.35rem; vertical-align: -0.2em; }
+

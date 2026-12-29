@@ -1,0 +1,115 @@
+// Tira as telas do site no emulador Android (3 idiomas x 2 temas), com dados inventados, e grava site/img/telas/<idioma>/<tema>/*.webp.
+// Precisa de: emulador ligado, o APK de DEPURAÇÃO do Nicska instalado (a WebView só se deixa dirigir assim), adb e ffmpeg.
+// Uso: node tools/capturar.mjs
+import { execFileSync } from "node:child_process";
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+const APP = "app.nicska";
+const SAIDA = new URL("../site/img/telas/", import.meta.url).pathname;
+const IDIOMAS = { pt: "pt-BR", en: "en-US", es: "es-419" };
+const TEMAS = { escuro: "yes", claro: "no" };
+const adb = (...a) => execFileSync("adb", a, { maxBuffer: 64e6 });
+const shell = (c) => adb("shell", c).toString();
+const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+const demo = (c) => shell(`am broadcast -a com.android.systemui.demo -e command ${c}`);
+
+/** Abre o app e liga no depurador da WebView; devolve `av(expressão)`. */
+async function abrir() {
+  shell(`am force-stop ${APP}`);
+  shell(`am start -n ${APP}/.MainActivity`);
+  await espera(6000);
+  adb("forward", "tcp:9555", `localabstract:${shell("cat /proc/net/unix").match(/webview_devtools_remote_\d+/)[0]}`);
+  const [alvo] = await (await fetch("http://127.0.0.1:9555/json")).json();
+  const ws = new WebSocket(alvo.webSocketDebuggerUrl);
+  await new Promise((r) => (ws.onopen = r));
+  let n = 0;
+  const esperando = new Map();
+  ws.onmessage = (e) => { const m = JSON.parse(e.data); esperando.get(m.id)?.(m); };
+  return async (expression) => {
+    const m = await new Promise((r) => { esperando.set(++n, r); ws.send(JSON.stringify({ id: n, method: "Runtime.evaluate", params: { expression, awaitPromise: true, returnByValue: true } })); });
+    if (m.result.exceptionDetails) throw new Error(`${expression}: ${JSON.stringify(m.result.exceptionDetails)}`);
+    return m.result.result.value;
+  };
+}
+
+/** Um percurso com meta e quatro sessões de tentativas que vão melhorando (tudo inventado). */
+function dados() {
+  const DIA = 86400000, agora = Date.now();
+  const percurso = { id: "bill-demo", nome: "Bill Drill", disparos_minimos: 6, meta_tempo_ms: 2900, criado_em: agora - 60 * DIA };
+  const sessoes = [[24, [3900, 3720, 3810]], [17, [3550, 3420, 3600]], [10, [3210, 3300, 3080]], [3, [2990, 2840, 3060, 2870]]];
+  const tentativas = sessoes.flatMap(([dias, totais], s) => totais.map((total, i) => {
+    const quando = agora - dias * DIA + i * 120000, primeiro = Math.round(total * 0.42), split = (total - primeiro) / 5;
+    const disparos = [0, 1, 2, 3, 4, 5].map((k) => Math.round(primeiro + k * split + [0, -18, 22, -9, 31, 0][k]));
+    return { id: `t${s}-${i}`, percurso_id: percurso.id, data: new Date(quando - 3 * 3600000).toISOString().replace("Z", "-03:00"), quando, atraso_ms: 2300, inicio: "detectado", disparos_ms: disparos, editada: { apagados: 0, inseridos: 0 }, detector: { versao: 1, sensibilidade: 0.5, tempo_morto_ms: 80 } };
+  }));
+  return { percurso, tentativas };
+}
+
+async function semear(av) {
+  const { percurso, tentativas } = dados();
+  await av(`new Promise((ok, erro) => { const p = indexedDB.open("nk-dados"); p.onerror = () => erro(p.error); p.onsuccess = () => { const t = p.result.transaction(["percursos", "tentativas"], "readwrite");
+    t.objectStore("percursos").put(${JSON.stringify(percurso)}); for (const x of ${JSON.stringify(tentativas)}) t.objectStore("tentativas").put(x); t.oncomplete = () => ok(true); }; })`);
+}
+
+/** Percorre as telas; `foto(nome)` fotografa a que está aberta. */
+async function percorrer(av, foto) {
+  const toca = async (js) => { await av(js); await espera(900); };
+  const cartao = (i) => `document.querySelectorAll('details.cartao summary')[${i}]`;
+  await foto("cronometro");
+  await toca(`${cartao(0)}.click()`);
+  await foto("opcoes");
+  await toca(`${cartao(0)}.click(); ${cartao(1)}.click()`);
+  await foto("par-time");
+  await toca(`${cartao(1)}.click(); document.querySelectorAll('[role=tab]')[1].click()`);
+  await toca(`document.querySelector('.historico .percurso').click()`);
+  await foto("evolucao");
+  await toca(`document.querySelector('#hist-aba-tentativas').click()`);
+  await toca(`document.querySelector('.tentativas li details summary')?.click()`);
+  await foto("tentativas");
+  await toca(`document.querySelector('#hist-aba-analises').click()`);
+  await foto("splits");
+  await toca(`document.querySelector('#hist-aba-comparar').click()`);
+  await foto("comparar");
+  await toca(`document.querySelectorAll('[role=tab]')[0].click()`);
+  await toca(`document.querySelector('a[href="/ajustes"]').click()`);
+  await espera(2000);
+  await foto("ajustes");
+}
+
+const temp = join(tmpdir(), "nk-tela.png");
+shell("wm size 1080x1920");
+shell("settings put global sysui_demo_allowed 1");
+for (const c of ["enter", "clock -e hhmm 0941", "battery -e level 100 -e plugged false", "network -e wifi show -e level 4 -e fully true", "network -e mobile hide", "notifications -e visible false"]) demo(c);
+try {
+  shell(`pm clear ${APP}`);
+  shell(`pm grant ${APP} android.permission.POST_NOTIFICATIONS`);
+  const primeira = await abrir();
+  await semear(primeira);
+  // O aviso "aplicativo independente" aparece uma vez no topo dos Ajustes: aceita agora para não entrar na foto.
+  await primeira(`document.querySelector('a[href="/ajustes"]').click()`);
+  await espera(3000);
+  await primeira(`document.querySelector('.aviso button')?.click()`);
+  await espera(1000);
+  for (const [idioma, etiqueta] of Object.entries(IDIOMAS)) {
+    for (const [tema, noite] of Object.entries(TEMAS)) {
+      shell(`cmd locale set-app-locales ${APP} --locales ${etiqueta}`);
+      shell(`cmd uimode night ${noite}`);
+      const pasta = join(SAIDA, idioma, tema);
+      mkdirSync(pasta, { recursive: true });
+      await percorrer(await abrir(), async (nome) => {
+        await espera(1200);
+        writeFileSync(temp, adb("exec-out", "screencap", "-p"));
+        execFileSync("ffmpeg", ["-v", "error", "-y", "-i", temp, "-vf", "scale=720:1280:flags=lanczos", "-quality", "86", join(pasta, `${nome}.webp`)]);
+      });
+      console.log(idioma, tema, "ok");
+    }
+  }
+} finally {
+  demo("exit");
+  shell("wm size reset");
+  shell("cmd uimode night auto");
+  rmSync(temp, { force: true });
+}
+process.exit(0);

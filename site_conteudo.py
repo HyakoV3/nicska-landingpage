@@ -1,9 +1,10 @@
-"""O conteúdo da landing page gerada por gerar.py: os textos em cada idioma (T) e a folha de estilo (CSS)."""
+"""O conteúdo da landing page gerada por gerar.py: os textos em cada idioma (T)."""
 
 T = {
     "pt": {
         "lang": "pt-BR", "base": "/", "caminho_priv": "/privacidade/", "h_telas": "Por dentro do app",
-        "telas": ["Cronômetro", "Tentativas e meta do percurso", "Splits de uma tentativa", "Evolução por sessão"],
+        "telas": ["Cronômetro", "Tentativas e meta", "Splits de uma tentativa", "Evolução por sessão", "Comparar sessões", "Opções do timer", "Par time", "Ajustes"],
+        "nav_rec": "Recursos", "nav_telas": "Telas", "lang_rotulo": "Idioma", "tema_aria": "Alternar tema claro e escuro", "tema_claro": "Modo claro", "tema_escuro": "Modo escuro", "car_ant": "Tela anterior", "car_prox": "Próxima tela", "car_ir": "Ir para a tela {n}", "car_pausar": "Pausar o carrossel", "car_tocar": "Girar o carrossel", "sugestao": "Ver este site em português", "fechar": "Fechar aviso",
         "titulo": "Nicska: shot timer de IPSC para Android",
         "desc": "Shot timer gratuito e de código aberto para IPSC: detecta o apito e cada disparo pelo microfone, mostra splits e tempo total, e grava vídeo com os tempos por cima.",
         "h1": "Nicska", "pron": "pronuncia-se “Nísca”",
@@ -27,8 +28,9 @@ T = {
         "foot": "Licença MIT", "priv_desc": "Política de privacidade do Nicska: o app não acessa a internet e seus dados ficam no aparelho.", "priv_t": "Privacidade", "outros": "English · Español",
     },
     "en": {
-        "lang": "en", "base": "/en/", "caminho_priv": "/en/privacy/", "h_telas": "Inside the app (screens in Portuguese)",
-        "telas": ["Timer", "Attempts and the drill goal", "Splits of an attempt", "Progress by session"],
+        "lang": "en", "base": "/en/", "caminho_priv": "/en/privacy/", "h_telas": "Inside the app",
+        "telas": ["Timer", "Attempts and goal", "Splits of an attempt", "Progress by session", "Compare sessions", "Timer options", "Par time", "Settings"],
+        "nav_rec": "Features", "nav_telas": "Screens", "lang_rotulo": "Language", "tema_aria": "Toggle light and dark theme", "tema_claro": "Light mode", "tema_escuro": "Dark mode", "car_ant": "Previous screen", "car_prox": "Next screen", "car_ir": "Go to screen {n}", "car_pausar": "Pause the carousel", "car_tocar": "Play the carousel", "sugestao": "View this site in English", "fechar": "Close notice",
         "titulo": "Nicska: IPSC shot timer for Android",
         "desc": "Free, open-source IPSC shot timer: it hears the start beep and every shot through the microphone, shows splits and total time, and records video with your times on top.",
         "h1": "Nicska", "pron": "pronounced “NEES-ka”",
@@ -52,8 +54,9 @@ T = {
         "foot": "MIT license", "priv_desc": "Nicska privacy policy: the app does not access the internet and your data stays on your device.", "priv_t": "Privacy", "outros": "Português · Español",
     },
     "es": {
-        "lang": "es", "base": "/es/", "caminho_priv": "/es/privacidad/", "h_telas": "La app por dentro (pantallas en portugués)",
-        "telas": ["Cronómetro", "Intentos y la meta del recorrido", "Parciales de un intento", "Evolución por sesión"],
+        "lang": "es", "base": "/es/", "caminho_priv": "/es/privacidad/", "h_telas": "La app por dentro",
+        "telas": ["Cronómetro", "Intentos y meta", "Parciales de un intento", "Evolución por sesión", "Comparar sesiones", "Opciones del timer", "Par time", "Ajustes"],
+        "nav_rec": "Funciones", "nav_telas": "Pantallas", "lang_rotulo": "Idioma", "tema_aria": "Alternar tema claro y oscuro", "tema_claro": "Modo claro", "tema_escuro": "Modo oscuro", "car_ant": "Pantalla anterior", "car_prox": "Pantalla siguiente", "car_ir": "Ir a la pantalla {n}", "car_pausar": "Pausar el carrusel", "car_tocar": "Girar el carrusel", "sugestao": "Ver este sitio en español", "fechar": "Cerrar aviso",
         "titulo": "Nicska: cronómetro de tiro IPSC para Android",
         "desc": "Cronómetro de tiro IPSC gratuito y de código abierto: oye el pitido y cada disparo con el micrófono, muestra parciales y tiempo total, y graba video con los tiempos encima.",
         "h1": "Nicska", "pron": "se pronuncia “Nísca”",
@@ -77,34 +80,3 @@ T = {
         "foot": "Licencia MIT", "priv_desc": "Política de privacidad de Nicska: la app no accede a internet y sus datos se quedan en el dispositivo.", "priv_t": "Privacidad", "outros": "Português · English",
     },
 }
-
-CSS = """
-:root{color-scheme:dark;--fundo:#14181F;--sup:#1d232d;--borda:#2e3744;--texto:#F2F2F2;--suave:#aab4c2;--acento:#FF746D;--botao:#C92B31}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--fundo);color:var(--texto);font:1rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:var(--acento)}a:focus-visible,.btn:focus-visible{outline:.1875rem solid var(--acento);outline-offset:.1875rem}
-.wrap{max-width:60rem;margin:0 auto;padding:0 1.25rem}
-.top{display:flex;justify-content:flex-end;padding:1rem 0;font-size:.9rem;color:var(--suave)}
-.hero{display:grid;gap:2rem;align-items:center;padding:1.5rem 0 3rem;grid-template-columns:1fr}
-@media(min-width:48rem){.hero{grid-template-columns:1.2fr .8fr;padding:3rem 0 4rem}}
-.hero img{width:100%;height:auto;aspect-ratio:1;max-width:18rem;justify-self:center;border-radius:22%;box-shadow:0 1.5rem 3rem rgba(0,0,0,.5)}
-h1{font-size:clamp(2.6rem,8vw,4.2rem);line-height:1;margin:0}
-.pron{color:var(--suave);margin:.35rem 0 1.25rem}
-.tag{font-size:clamp(1.3rem,3.5vw,1.8rem);font-weight:650;line-height:1.25;margin:0 0 .75rem}
-.sub{color:var(--suave);font-size:1.1rem;margin:0 0 1.5rem}
-.btns{display:flex;flex-wrap:wrap;gap:.75rem}
-.btn{display:inline-flex;flex-direction:column;justify-content:center;min-height:3rem;padding:.55rem 1.25rem;border-radius:.75rem;border:.0625rem solid var(--borda);background:var(--sup);color:var(--texto);text-decoration:none;font-weight:650;line-height:1.2}
-.btn small{font-weight:500;font-size:.8rem;color:var(--suave)}
-.btn.primario{background:var(--botao);border-color:var(--botao);color:#fff}.btn.primario small{color:#ffd9d7}
-.btn[aria-disabled=true]{opacity:.7;cursor:default}
-section{padding:2.5rem 0;border-top:.0625rem solid var(--borda)}
-h2{font-size:1.6rem;margin:0 0 1.5rem}
-.grade{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
-.card{background:var(--sup);border:.0625rem solid var(--borda);border-radius:.9rem;padding:1.1rem 1.2rem}
-.card h3{margin:0 0 .4rem;font-size:1.1rem}.card p{margin:0;color:var(--suave)}
-.aviso{font-size:.9rem;color:var(--suave)}
-.telas{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));margin:0;padding:0;list-style:none}
-.telas img{width:100%;height:auto;border-radius:.9rem;border:.0625rem solid var(--borda)}.telas span{display:block;margin-top:.4rem;font-size:.9rem;color:var(--suave)}
-footer{border-top:.0625rem solid var(--borda);padding:1.5rem 0 2.5rem;color:var(--suave);font-size:.9rem;display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;justify-content:space-between}
-.doc{max-width:46rem;padding:1rem 0 3rem}.doc h1{font-size:2rem;margin-bottom:1rem}.doc h2{font-size:1.3rem;margin:2rem 0 .5rem}.doc li{margin:.25rem 0}
-"""

@@ -75,7 +75,7 @@ def cabeca(p):
 def topo(p):
     t = T[p.idioma]
     idiomas = "".join(
-        f'<a href="{T[i][p.chave]}" hreflang="{T[i]["lang"]}" lang="{T[i]["lang"]}" aria-label="{n}"{" aria-current=\"true\"" if i == p.idioma else ""}>{i.upper()}</a>'
+        f'<a href="{T[i][p.chave]}" hreflang="{T[i]["lang"]}" lang="{T[i]["lang"]}" title="{n}"{" aria-current=\"true\"" if i == p.idioma else ""}>{i.upper()}</a>'
         for i, n in NOMES.items()
     )
     return f"""<header class="topbar">
@@ -147,7 +147,7 @@ def carrossel(idioma):
 <div class="p-carousel" role="region" aria-roledescription="carousel" aria-label="{t['h_telas']}" data-ir="{t['car_ir']}" data-pausar="{t['car_pausar']}" data-tocar="{t['car_tocar']}">
 <div class="p-carousel-content">
 <button class="p-carousel-prev-button" type="button" hidden aria-label="{t['car_ant']}">{svgs.ANTERIOR}</button>
-<div class="p-carousel-viewport" tabindex="0"><div class="p-carousel-item-list" aria-live="off">
+<div class="p-carousel-viewport" tabindex="0" role="group" aria-label="{t['car_faixa']}"><div class="p-carousel-item-list" aria-live="off">
 {slides}
 </div></div>
 <button class="p-carousel-next-button" type="button" hidden aria-label="{t['car_prox']}">{svgs.PROXIMO}</button>

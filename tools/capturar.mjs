@@ -15,20 +15,42 @@ const shell = (c) => adb("shell", c).toString();
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 const demo = (c) => shell(`am broadcast -a com.android.systemui.demo -e command ${c}`);
 
+/** A conexão aberta com a WebView (só uma por vez). */
+let conexao = null;
+
+function fechar() {
+  conexao?.close();
+  conexao = null;
+}
+
+/** A página da WebView do app, esperando até 30 s ela aparecer. */
+async function acharPagina() {
+  for (let i = 0; i < 30; i++) {
+    await espera(1000);
+    const socket = shell("cat /proc/net/unix").match(/webview_devtools_remote_\d+/)?.[0];
+    if (!socket) continue;
+    adb("forward", "tcp:9555", `localabstract:${socket}`);
+    const paginas = await fetch("http://127.0.0.1:9555/json").then((r) => r.json()).catch(() => []);
+    if (paginas[0]?.webSocketDebuggerUrl) return paginas[0].webSocketDebuggerUrl;
+  }
+  throw new Error("a WebView não apareceu em 30 s: o APK instalado é o de depuração?");
+}
+
 /** Abre o app e liga no depurador da WebView; devolve `av(expressão)`. */
 async function abrir() {
+  fechar();
   shell(`am force-stop ${APP}`);
   shell(`am start -n ${APP}/.MainActivity`);
-  await espera(6000);
-  adb("forward", "tcp:9555", `localabstract:${shell("cat /proc/net/unix").match(/webview_devtools_remote_\d+/)[0]}`);
-  const [alvo] = await (await fetch("http://127.0.0.1:9555/json")).json();
-  const ws = new WebSocket(alvo.webSocketDebuggerUrl);
-  await new Promise((r) => (ws.onopen = r));
+  const ws = (conexao = new WebSocket(await acharPagina()));
+  await new Promise((ok, erro) => { ws.onopen = ok; ws.onerror = () => erro(new Error("o depurador da WebView recusou a conexão")); });
+  await espera(3000); // a primeira tela termina de desenhar
   let n = 0;
   const esperando = new Map();
-  ws.onmessage = (e) => { const m = JSON.parse(e.data); esperando.get(m.id)?.(m); };
+  ws.onmessage = (e) => { const m = JSON.parse(e.data); esperando.get(m.id)?.ok(m); };
+  ws.onclose = () => { for (const p of esperando.values()) p.erro(new Error("a conexão com a WebView caiu")); };
   return async (expression) => {
-    const m = await new Promise((r) => { esperando.set(++n, r); ws.send(JSON.stringify({ id: n, method: "Runtime.evaluate", params: { expression, awaitPromise: true, returnByValue: true } })); });
+    const m = await new Promise((ok, erro) => { esperando.set(++n, { ok, erro }); ws.send(JSON.stringify({ id: n, method: "Runtime.evaluate", params: { expression, awaitPromise: true, returnByValue: true } })); });
+    esperando.delete(m.id);
     if (m.result.exceptionDetails) throw new Error(`${expression}: ${JSON.stringify(m.result.exceptionDetails)}`);
     return m.result.result.value;
   };
@@ -113,6 +135,8 @@ try {
     }
   }
 } finally {
+  fechar();
+  try { adb("forward", "--remove", "tcp:9555"); } catch { /* não chegou a ser criado */ }
   demo("exit");
   shell("wm size reset");
   shell("cmd uimode night auto");

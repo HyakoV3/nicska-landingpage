@@ -25,7 +25,7 @@
   let visivel = true;
   let timer = null;
   let botoes = [];
-  // Em telas estreitas 21 bolinhas ficariam com alvo de toque pequeno demais: o CSS troca as bolinhas por este contador ("3 / 21").
+  // Em telas estreitas as bolinhas não cabem: o CSS as troca por este contador ("3 / 8").
   const contador = document.createElement("span");
   contador.className = "p-carousel-contador";
   contador.setAttribute("aria-hidden", "true"); // cada slide já anuncia "n de total"

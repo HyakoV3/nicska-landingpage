@@ -4,7 +4,7 @@ T = {
     "pt": {
         "lang": "pt-BR", "base": "/", "caminho_priv": "/privacidade/", "h_telas": "Por dentro do app",
         "telas": ["Cronômetro", "Tentativas e meta", "Splits de uma tentativa", "Evolução por sessão", "Comparar sessões", "Opções do timer", "Par time", "Ajustes"],
-        "nav_rec": "Recursos", "nav_telas": "Telas", "lang_rotulo": "Idioma", "tema_aria": "Alternar tema claro e escuro", "tema_claro": "Modo claro", "tema_escuro": "Modo escuro", "car_ant": "Tela anterior", "car_prox": "Próxima tela", "car_ir": "Ir para a tela {n}", "car_pausar": "Pausar o carrossel", "car_tocar": "Girar o carrossel", "sugestao": "Ver este site em português", "fechar": "Fechar aviso",
+        "nav_rec": "Recursos", "nav_telas": "Telas", "lang_rotulo": "Idioma", "tema_aria": "Alternar tema claro e escuro", "tema_claro": "Modo claro", "tema_escuro": "Modo escuro", "car_faixa": "Telas do app: use as setas esquerda e direita", "car_ant": "Tela anterior", "car_prox": "Próxima tela", "car_ir": "Ir para a tela {n}", "car_pausar": "Pausar o carrossel", "car_tocar": "Girar o carrossel", "sugestao": "Ver este site em português", "fechar": "Fechar aviso",
         "titulo": "Nicska: shot timer de IPSC para Android",
         "desc": "Shot timer gratuito e de código aberto para IPSC: detecta o apito e cada disparo pelo microfone, mostra splits e tempo total, e grava vídeo com os tempos por cima.",
         "h1": "Nicska", "pron": "pronuncia-se “Nísca”",
@@ -30,7 +30,7 @@ T = {
     "en": {
         "lang": "en", "base": "/en/", "caminho_priv": "/en/privacy/", "h_telas": "Inside the app",
         "telas": ["Timer", "Attempts and goal", "Splits of an attempt", "Progress by session", "Compare sessions", "Timer options", "Par time", "Settings"],
-        "nav_rec": "Features", "nav_telas": "Screens", "lang_rotulo": "Language", "tema_aria": "Toggle light and dark theme", "tema_claro": "Light mode", "tema_escuro": "Dark mode", "car_ant": "Previous screen", "car_prox": "Next screen", "car_ir": "Go to screen {n}", "car_pausar": "Pause the carousel", "car_tocar": "Play the carousel", "sugestao": "View this site in English", "fechar": "Close notice",
+        "nav_rec": "Features", "nav_telas": "Screens", "lang_rotulo": "Language", "tema_aria": "Toggle light and dark theme", "tema_claro": "Light mode", "tema_escuro": "Dark mode", "car_faixa": "App screens: use the left and right arrows", "car_ant": "Previous screen", "car_prox": "Next screen", "car_ir": "Go to screen {n}", "car_pausar": "Pause the carousel", "car_tocar": "Play the carousel", "sugestao": "View this site in English", "fechar": "Close notice",
         "titulo": "Nicska: IPSC shot timer for Android",
         "desc": "Free, open-source IPSC shot timer: it hears the start beep and every shot through the microphone, shows splits and total time, and records video with your times on top.",
         "h1": "Nicska", "pron": "pronounced “NEES-ka”",
@@ -56,7 +56,7 @@ T = {
     "es": {
         "lang": "es", "base": "/es/", "caminho_priv": "/es/privacidad/", "h_telas": "La app por dentro",
         "telas": ["Cronómetro", "Intentos y meta", "Parciales de un intento", "Evolución por sesión", "Comparar sesiones", "Opciones del timer", "Par time", "Ajustes"],
-        "nav_rec": "Funciones", "nav_telas": "Pantallas", "lang_rotulo": "Idioma", "tema_aria": "Alternar tema claro y oscuro", "tema_claro": "Modo claro", "tema_escuro": "Modo oscuro", "car_ant": "Pantalla anterior", "car_prox": "Pantalla siguiente", "car_ir": "Ir a la pantalla {n}", "car_pausar": "Pausar el carrusel", "car_tocar": "Girar el carrusel", "sugestao": "Ver este sitio en español", "fechar": "Cerrar aviso",
+        "nav_rec": "Funciones", "nav_telas": "Pantallas", "lang_rotulo": "Idioma", "tema_aria": "Alternar tema claro y oscuro", "tema_claro": "Modo claro", "tema_escuro": "Modo oscuro", "car_faixa": "Pantallas de la app: use las flechas izquierda y derecha", "car_ant": "Pantalla anterior", "car_prox": "Pantalla siguiente", "car_ir": "Ir a la pantalla {n}", "car_pausar": "Pausar el carrusel", "car_tocar": "Girar el carrusel", "sugestao": "Ver este sitio en español", "fechar": "Cerrar aviso",
         "titulo": "Nicska: cronómetro de tiro IPSC para Android",
         "desc": "Cronómetro de tiro IPSC gratuito y de código abierto: oye el pitido y cada disparo con el micrófono, muestra parciales y tiempo total, y graba video con los tiempos encima.",
         "h1": "Nicska", "pron": "se pronuncia “Nísca”",

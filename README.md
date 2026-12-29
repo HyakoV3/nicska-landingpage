@@ -1,0 +1,30 @@
+# nicska-landingpage
+
+Landing page do app [Nicska](https://github.com/HyakoV3/nicska), em **https://nicska.app**: apresentação do app e **política de privacidade** (URL exigida pela Google Play), em pt-BR, en e es.
+
+Site estático (HTML e CSS) servido por nginx. O HTML é **gerado** por `gerar.py` e fica versionado em `site/`: o deploy não tem build.
+
+## Começando
+
+```bash
+python3 gerar.py                 # reescreve as páginas, o estilo, o sitemap e o robots
+python3 -m unittest test_gerar   # confere que site/ está em dia
+docker compose build             # a imagem que o Dokploy publica
+```
+
+Só precisa de Python 3 (sem dependências).
+
+## Editar o conteúdo
+
+- Textos da página inicial: `site_conteudo.py`, nos três idiomas.
+- Política de privacidade: `conteudo/privacidade.md` (referência), `.en.md` e `.es.md`.
+- Telas do app: `site/img/telas/` (tiradas do emulador com dados inventados).
+- Links das lojas: `LOJAS` em `gerar.py` (com `None`, o botão diz "Em breve").
+
+Depois de editar, rode `python3 gerar.py` e commite o HTML junto.
+
+**A política precisa continuar verdadeira.** Se o app passar a coletar ou enviar qualquer dado, ou a pedir outra permissão, atualize a política **antes** de lançar a versão. Os fatos vêm do `AndroidManifest.xml` do repositório do app.
+
+## Deploy
+
+Dokploy, serviço Compose apontando para `./docker-compose.yml`, domínios `nicska.app` e `www.nicska.app` no serviço `nginx`, porta 80. O `www` redireciona para o domínio raiz. O `.app` só abre por HTTPS.

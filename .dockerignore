@@ -1,0 +1,5 @@
+# Só o site e a configuração do nginx vão para a imagem.
+*
+!site
+!nginx.conf
+!seguranca.conf

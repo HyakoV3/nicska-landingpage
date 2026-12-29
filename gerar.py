@@ -63,9 +63,9 @@ def cabeca(p):
 {script("lang")}
 <meta name="description" content="{html.escape(p.desc)}">
 <link rel="canonical" href="{url}">{alt}
-<link rel="icon" href="/img/favicon.png" type="image/png">
+<link rel="icon" href="/favicon.ico" sizes="any">
 <meta property="og:type" content="website"><meta property="og:title" content="{html.escape(p.titulo)}"><meta property="og:description" content="{html.escape(p.desc)}">
-<meta property="og:image" content="https://{DOMINIO}/img/icone.png"><meta property="og:url" content="{url}">
+<meta property="og:image" content="https://{DOMINIO}/img/og.webp"><meta property="og:url" content="{url}">
 <link rel="stylesheet" href="{com_versao("/style.css")}">
 </head>
 <body>
@@ -79,7 +79,7 @@ def topo(p):
         for i, n in NOMES.items()
     )
     return f"""<header class="topbar">
-<a href="{t['base']}" class="brand"><img src="/img/favicon.png" alt="" class="brand-mark" width="36" height="36"><span>Nicska</span></a>
+<a href="{t['base']}" class="brand"><img src="/img/logo.webp" alt="" class="brand-mark" width="36" height="36"><span>Nicska</span></a>
 <nav class="topbar-nav" aria-label="Nicska"><a href="{t['base']}#recursos">{t['nav_rec']}</a><a href="{t['base']}#telas">{t['nav_telas']}</a><a href="{t['caminho_priv']}">{t['priv_t']}</a><span class="lang" role="group" aria-label="{t['lang_rotulo']}">{idiomas}</span></nav>
 </header>
 <button id="theme-toggle" class="theme-toggle" type="button" aria-label="{t['tema_aria']}" title="{t['tema_claro']}">{svgs.PARA_CLARO}{svgs.PARA_ESCURO}</button>
@@ -110,7 +110,7 @@ def heroi(t):
 <a class="btn primary" href="{REPO}/releases/latest"><small>Android 7+</small>{t['apk']}</a>
 <a class="btn" href="{REPO}"><small>MIT</small>{t['gh']}</a>"""
     return f"""<section class="hero">
-<img src="/img/icone.png" alt="" class="hero-mark" width="180" height="180">
+<img src="/img/icone.webp" alt="" class="hero-mark" width="180" height="180">
 <h1>{html.escape(t['tag'])}</h1>
 <p class="hero-sub">{html.escape(t['sub'])}</p>
 <div class="cta">{botoes}</div>

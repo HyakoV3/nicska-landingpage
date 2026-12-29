@@ -7,7 +7,7 @@ Site estático (HTML e CSS) servido por nginx. O HTML é **gerado** por `gerar.p
 ## Começando
 
 ```bash
-python3 gerar.py                 # reescreve as páginas, o estilo, o sitemap e o robots
+python3 gerar.py                 # reescreve as páginas, o sitemap e o robots
 python3 -m unittest test_gerar   # confere que site/ está em dia
 docker compose build             # a imagem que o Dokploy publica
 ```
@@ -18,7 +18,8 @@ Só precisa de Python 3 (sem dependências).
 
 - Textos da página inicial: `site_conteudo.py`, nos três idiomas.
 - Política de privacidade: `conteudo/privacidade.md` (referência), `.en.md` e `.es.md`.
-- Telas do app: `site/img/telas/` (tiradas do emulador com dados inventados).
+- Telas do app: `site/img/telas/<idioma>/<tema>/`, tiradas do emulador com dados inventados por `node tools/capturar.mjs`.
+- Estilo e JavaScript (tema, carrossel, aviso de idioma): `site/style.css` e `site/js/`, editados à mão.
 - Links das lojas: `LOJAS` em `gerar.py` (com `None`, o botão diz "Em breve").
 
 Depois de editar, rode `python3 gerar.py` e commite o HTML junto.

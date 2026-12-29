@@ -31,7 +31,7 @@ When you record audio or video at the range, other people may appear or be heard
 The app does not collect data from anyone. Its subject (sport shooting) is aimed at adults.
 
 ## This website
-nicska.app uses no cookies, ads or analytics. Like any web server, ours logs the IP address, date and requested page, for security and diagnostics.
+nicska.app uses no cookies, ads or analytics. Your browser only stores the theme (light or dark) and language you choose. Like any web server, ours logs the IP address, date and requested page, for security and diagnostics.
 
 ## Contact and changes
 Questions or requests: <contato@nicska.app>. App problems can also be reported at <https://github.com/HyakoV3/nicska/issues> (without personal data). Changes to this policy appear on this page, with the date at the top.

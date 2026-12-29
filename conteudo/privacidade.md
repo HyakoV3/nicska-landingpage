@@ -31,7 +31,7 @@ Ao gravar áudio ou vídeo no estande, outras pessoas podem aparecer ou ser ouvi
 O app não coleta dados de ninguém. O tema (tiro esportivo) é voltado a adultos.
 
 ## Este site
-O site nicska.app não usa cookies, anúncios nem ferramentas de análise. Como qualquer servidor, o nosso registra em log o endereço IP, a data e a página pedida, para segurança e diagnóstico.
+O site nicska.app não usa cookies, anúncios nem ferramentas de análise. Seu navegador guarda só o tema (claro ou escuro) e o idioma que você escolher. Como qualquer servidor, o nosso registra em log o endereço IP, a data e a página pedida, para segurança e diagnóstico.
 
 ## Contato e mudanças
 Dúvidas ou pedidos: <contato@nicska.app>. Problemas do app também podem ser relatados em <https://github.com/HyakoV3/nicska/issues> (sem dados pessoais). Mudanças nesta política aparecem nesta página, com a data no topo.

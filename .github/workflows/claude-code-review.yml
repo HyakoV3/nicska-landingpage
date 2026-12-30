@@ -1,11 +1,16 @@
 name: Code Review
 on:
   pull_request:
-    types: [opened, ready_for_review, reopened]
+    # synchronize: cada push na PR é revisado de novo (antes as correções empurradas depois ficavam sem revisão)
+    types: [opened, ready_for_review, reopened, synchronize]
 jobs:
   review:
     # As execuções disparadas pelo Dependabot não recebem os segredos do repositório (só os "Dependabot secrets"): o passo do token do app quebrava e deixava a PR vermelha.
-    if: github.actor != 'dependabot[bot]'
+    if: github.actor != 'dependabot[bot]' && github.event.pull_request.draft == false
+    # um push novo cancela a revisão anterior da mesma PR
+    concurrency:
+      group: code-review-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:

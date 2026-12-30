@@ -29,3 +29,9 @@ Depois de editar, rode `python3 gerar.py` e commite o HTML junto.
 ## Deploy
 
 Dokploy, serviço Compose apontando para `./docker-compose.yml`, domínios `nicska.app` e `www.nicska.app` no serviço `nginx`, porta 80. O `www` redireciona para o domínio raiz. O `.app` só abre por HTTPS.
+
+## Novidades (a cada versão do app)
+
+1. Acrescente a versão no topo de `VERSOES`, em `novidades_dados.py` (resumo e itens curtos, em pt, en e es).
+2. `python3 importar_changelog.py ../nicska/CHANGELOG.md` (os detalhes técnicos; não edite `novidades_tecnico.py` à mão).
+3. `python3 gerar.py` e abra a PR.

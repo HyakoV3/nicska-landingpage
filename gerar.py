@@ -113,7 +113,7 @@ def botao_loja(t, loja):
 
 
 def heroi(t):
-    botoes = f"""<a class="btn primary" href="{REPO}/releases/latest"><small>Android 7+</small>{t['apk']}</a>
+    botoes = f"""<a class="btn primary" href="{REPO}/releases/latest"><small>Android 7+ · arm64</small>{t['apk']}</a>
 {botao_loja(t, 'play')}
 <a class="btn" href="{REPO}"><small>MIT</small>{t['gh']}</a>"""
     return f"""<section class="hero">

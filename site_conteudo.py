@@ -2,7 +2,7 @@
 
 T = {
     "pt": {
-        "lang": "pt-BR", "base": "/", "caminho_priv": "/privacidade/", "h_telas": "Por dentro do app",
+        "lang": "pt-BR", "base": "/", "caminho_priv": "/privacidade/", "caminho_nov": "/novidades/", "h_telas": "Por dentro do app",
         "telas": ["Cronômetro", "Tentativas e meta", "Splits de uma tentativa", "Evolução por sessão", "Comparar sessões", "Opções do timer", "Par time", "Ajustes"],
         "nav_rec": "Recursos", "nav_telas": "Telas", "lang_rotulo": "Idioma", "tema_aria": "Alternar tema claro e escuro", "tema_claro": "Modo claro", "tema_escuro": "Modo escuro", "car_faixa": "Telas do app: use as setas esquerda e direita", "car_ant": "Tela anterior", "car_prox": "Próxima tela", "car_ir": "Ir para a tela {n}", "car_pausar": "Pausar o carrossel", "car_tocar": "Girar o carrossel", "sugestao": "Ver este site em português", "fechar": "Fechar aviso",
         "titulo": "Nicska: shot timer de IPSC para Android",
@@ -27,7 +27,7 @@ T = {
         "rodape": ("Nicska é um app independente.", "Sem vínculo com a IPSC, a CBTP nem com fabricantes. Não é o cronômetro oficial de prova.", "Android e Google Play são marcas registradas da Google LLC."), "contato": "Contato", "rodape_links": "Links do rodapé", "priv_desc": "Política de privacidade do Nicska: o app não acessa a internet e seus dados ficam no aparelho.", "priv_t": "Privacidade", "outros": "English · Español",
     },
     "en": {
-        "lang": "en", "base": "/en/", "caminho_priv": "/en/privacy/", "h_telas": "Inside the app",
+        "lang": "en", "base": "/en/", "caminho_priv": "/en/privacy/", "caminho_nov": "/en/whats-new/", "h_telas": "Inside the app",
         "telas": ["Timer", "Attempts and goal", "Splits of an attempt", "Progress by session", "Compare sessions", "Timer options", "Par time", "Settings"],
         "nav_rec": "Features", "nav_telas": "Screens", "lang_rotulo": "Language", "tema_aria": "Toggle light and dark theme", "tema_claro": "Light mode", "tema_escuro": "Dark mode", "car_faixa": "App screens: use the left and right arrows", "car_ant": "Previous screen", "car_prox": "Next screen", "car_ir": "Go to screen {n}", "car_pausar": "Pause the carousel", "car_tocar": "Play the carousel", "sugestao": "View this site in English", "fechar": "Close notice",
         "titulo": "Nicska: IPSC shot timer for Android",
@@ -52,7 +52,7 @@ T = {
         "rodape": ("Nicska is an independent app.", "Not affiliated with IPSC, CBTP or any manufacturer. It is not an official match timer.", "Android and Google Play are trademarks of Google LLC."), "contato": "Contact", "rodape_links": "Footer links", "priv_desc": "Nicska privacy policy: the app does not access the internet and your data stays on your device.", "priv_t": "Privacy", "outros": "Português · Español",
     },
     "es": {
-        "lang": "es", "base": "/es/", "caminho_priv": "/es/privacidad/", "h_telas": "La app por dentro",
+        "lang": "es", "base": "/es/", "caminho_priv": "/es/privacidad/", "caminho_nov": "/es/novedades/", "h_telas": "La app por dentro",
         "telas": ["Cronómetro", "Intentos y meta", "Parciales de un intento", "Evolución por sesión", "Comparar sesiones", "Opciones del timer", "Par time", "Ajustes"],
         "nav_rec": "Funciones", "nav_telas": "Pantallas", "lang_rotulo": "Idioma", "tema_aria": "Alternar tema claro y oscuro", "tema_claro": "Modo claro", "tema_escuro": "Modo oscuro", "car_faixa": "Pantallas de la app: use las flechas izquierda y derecha", "car_ant": "Pantalla anterior", "car_prox": "Pantalla siguiente", "car_ir": "Ir a la pantalla {n}", "car_pausar": "Pausar el carrusel", "car_tocar": "Girar el carrusel", "sugestao": "Ver este sitio en español", "fechar": "Cerrar aviso",
         "titulo": "Nicska: cronómetro de tiro IPSC para Android",

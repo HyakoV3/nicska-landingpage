@@ -10,6 +10,7 @@ import html
 from pathlib import Path
 from typing import NamedTuple
 
+import novidades
 import svgs
 from comparativo import APPS, CONSULTA, ESTADOS, LINHAS, PLAY, QUANDO, TEXTOS
 from site_conteudo import T
@@ -84,7 +85,7 @@ def topo(p):
     return f"""<a class="pular" href="#conteudo">{t['pular']}</a>
 <header class="topbar">
 <a href="{t['base']}" class="brand"><img src="/img/logo.webp" alt="" class="brand-mark" width="36" height="36"><span>Nicska</span></a>
-<nav class="topbar-nav" aria-label="Nicska"><a href="{t['base']}#recursos">{t['nav_rec']}</a><a href="{t['base']}#telas">{t['nav_telas']}</a><a href="{t['base']}#comparativo">{TEXTOS[p.idioma]['nav']}</a><a href="{t['caminho_priv']}">{t['priv_t']}</a><span class="lang" role="group" aria-label="{t['lang_rotulo']}">{idiomas}</span></nav>
+<nav class="topbar-nav" aria-label="Nicska"><a href="{t['base']}#recursos">{t['nav_rec']}</a><a href="{t['base']}#telas">{t['nav_telas']}</a><a href="{t['base']}#comparativo">{TEXTOS[p.idioma]['nav']}</a><a href="{t['caminho_nov']}">{novidades.TEXTOS[p.idioma]['nav']}</a><a href="{t['caminho_priv']}">{t['priv_t']}</a><span class="lang" role="group" aria-label="{t['lang_rotulo']}">{idiomas}</span></nav>
 </header>
 <button id="theme-toggle" class="theme-toggle" type="button" aria-label="{t['tema_aria']}" title="{t['tema_claro']}">{svgs.PARA_CLARO}{svgs.PARA_ESCURO}</button>
 """
@@ -233,6 +234,12 @@ def privacidade(idioma):
     return cabeca(p) + topo(p) + f'<main id="conteudo"><article class="prose">{md_para_html(texto)}</article></main>\n' + rodape(p)
 
 
+def pagina_novidades(idioma):
+    n = novidades.TEXTOS[idioma]
+    p = Pagina(idioma, f"{n['titulo']} · Nicska", n["desc"], "caminho_nov")
+    return cabeca(p) + topo(p) + f'<main id="conteudo">{novidades.corpo(idioma, REPO)}</main>\n' + rodape(p)
+
+
 def nao_encontrada():
     """A página de erro 404: a mesma cara do site, com o caminho de volta nos três idiomas."""
     t = T["pt"]
@@ -255,9 +262,10 @@ def main():
     for idioma, t in T.items():
         escrever(t["base"], pagina(idioma))
         escrever(t["caminho_priv"], privacidade(idioma))
+        escrever(t["caminho_nov"], pagina_novidades(idioma))
     (SITE / "404.html").write_text(nao_encontrada(), encoding="utf-8")
     (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: https://{DOMINIO}/sitemap.xml\n", encoding="utf-8")
-    urls = "".join(f"<url><loc>https://{DOMINIO}{t[chave]}</loc></url>" for chave in ("base", "caminho_priv") for t in T.values())
+    urls = "".join(f"<url><loc>https://{DOMINIO}{t[chave]}</loc></url>" for chave in ("base", "caminho_nov", "caminho_priv") for t in T.values())
     (SITE / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n', encoding="utf-8")
     print("site/ gerado")
 

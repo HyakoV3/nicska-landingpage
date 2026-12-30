@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 import svgs
-from comparativo import APPS, CONSULTA, LINHAS, PLAY, TEXTOS
+from comparativo import APPS, CONSULTA, ESTADOS, LINHAS, PLAY, QUANDO, TEXTOS
 from site_conteudo import T
 from site_markdown import md_para_html
 
@@ -21,6 +21,7 @@ DOMINIO = "nicska.app"
 EMAIL = "contato@nicska.app"
 REPO = "https://github.com/HyakoV3/nicska"
 SPONSORS = "https://github.com/sponsors/HyakoV3"
+PATROCINIO = False  # True volta a pedir dinheiro: botão do apoio, link no rodapé e os textos "_dinheiro"
 LOJAS = {"play": None, "appstore": None}  # troque None pela URL quando a loja publicar
 NOMES = {"pt": "Português", "en": "English", "es": "Español"}
 TELAS = ("cronometro", "tentativas", "splits", "evolucao", "comparar", "opcoes", "par-time", "ajustes")
@@ -89,7 +90,8 @@ def topo(p):
 
 def rodape(p, scripts=("theme",)):
     t = T[p.idioma]
-    links = f'<a href="{t["caminho_priv"]}">{t["priv_t"]}</a><a href="{REPO}">GitHub</a><a href="{SPONSORS}" rel="noopener">Sponsors</a><a href="mailto:{EMAIL}">{EMAIL}</a>'
+    patrocinio = f'<a href="{SPONSORS}" rel="noopener">Sponsors</a>' if PATROCINIO else ""
+    links = f'<a href="{t["caminho_priv"]}">{t["priv_t"]}</a><a href="{REPO}">GitHub</a>{patrocinio}<a href="mailto:{EMAIL}">{EMAIL}</a>'
     return f"""<footer class="footer"><p class="footer-aviso">© Nicska · {t['foot']}</p><nav class="footer-links">{links}</nav></footer>
 {"".join(script(nome) for nome in scripts)}
 </body>
@@ -157,27 +159,57 @@ def carrossel(idioma):
 """
 
 
+def icone_estado(estado):
+    return f'<span class="st st-{estado}"><svg aria-hidden="true" focusable="false"><use href="#i-{estado}"/></svg></span>'
+
+
+def celula(app, conteudo):
+    """Uma célula: a coluna do Nicska (a primeira) é destacada, e o nome do app vira o rótulo quando a tabela vira cartões."""
+    classe = ' class="col-n"' if app == 0 else ""
+    return f'<td role="cell"{classe} data-label="{html.escape(APPS[app][0])}">{conteudo}</td>'
+
+
+def linha(titulo, celulas, classe=""):
+    assert len(celulas) == len(APPS), titulo
+    return f'<tr role="row"{classe}><th scope="row" role="rowheader">{titulo}</th>{"".join(celula(n, c) for n, c in enumerate(celulas))}</tr>\n'
+
+
+def coluna(numero, nome, pacote):
+    classe = ' class="col-n"' if numero == 0 else ""
+    conteudo = f'<a href="{PLAY}{pacote}" rel="noopener">{html.escape(nome)}</a>' if pacote else html.escape(nome)
+    return f'<th scope="col" role="columnheader"{classe}>{conteudo}</th>'
+
+
 def tabela_comparativa(idioma):
-    """Os critérios nas linhas e os apps nas colunas; o nome de cada concorrente leva à fonte."""
-    c = TEXTOS[idioma]
-    nomes = "".join(f'<th scope="col">{html.escape(n)}</th>' if not pacote else f'<th scope="col"><a href="{PLAY}{pacote}" rel="noopener">{html.escape(n)}</a></th>' for n, pacote in APPS)
-    linhas = "".join(
-        f'<tr><th scope="row">{c["linhas"][chave]}</th>' + "".join(f"<td>{html.escape(c['frases'][v])}</td>" for v in valores) + "</tr>\n"
-        for chave, valores in LINHAS
-    )
-    return f"""<section class="section" id="comparativo"><h2>{c['titulo']}</h2><p class="hero-sub centro">{html.escape(c['intro'])}</p>
-<div class="tabela-rolagem" role="region" aria-label="{c['faixa']}" tabindex="0"><table class="tabela">
-<thead><tr><th scope="col">{c['criterio']}</th>{nomes}</tr></thead>
-<tbody>
+    """Os critérios nas linhas e os apps nas colunas; em tela estreita ou em pé cada critério vira um cartão."""
+    c, q = TEXTOS[idioma], QUANDO[idioma]
+    nomes = "".join(coluna(n, nome, pacote) for n, (nome, pacote) in enumerate(APPS))
+    linhas = "".join(linha(c["linhas"][chave], [icone_estado(ESTADOS[v]) + html.escape(c["frases"][v]) for v in valores]) for chave, valores in LINHAS)
+    linhas += linha(html.escape(q["titulo"]), [html.escape(frase) for frase in q["apps"]], ' class="quando"')
+    legenda = " · ".join(icone_estado(estado) + html.escape(texto) for estado, texto in zip(("ok", "meio", "nao", "ni"), q["legenda"], strict=True))
+    fontes = " · ".join(f'<a href="{PLAY}{pacote}" rel="noopener">{html.escape(nome)}</a>' for nome, pacote in APPS if pacote)
+    return f"""<section class="section comparativo" id="comparativo">{svgs.ESTADOS}<h2 id="comparativo-titulo">{c['titulo']}</h2><p class="hero-sub centro">{html.escape(c['intro'])}</p>
+<p class="legenda">{legenda}</p>
+<div class="tabela-rolagem"><table class="tabela" role="table" aria-labelledby="comparativo-titulo">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">{c['criterio']}</th>{nomes}</tr></thead>
+<tbody role="rowgroup">
 {linhas}</tbody>
 </table></div>
-<p class="note centro">{html.escape(c['nota'].format(data=CONSULTA[idioma]))}<a href="mailto:{EMAIL}">{EMAIL}</a></p></section>
+<p class="note centro">{html.escape(c['nota'].format(data=CONSULTA[idioma]))}<a href="mailto:{EMAIL}">{EMAIL}</a></p>
+<p class="fontes">{fontes}</p></section>
 """
 
 
 def apoio(t):
-    botoes = f'<a class="btn primary" href="{SPONSORS}" rel="noopener">{t["apoio_btn"]}</a><a class="btn" href="{REPO}/blob/main/CONTRIBUTING.md" rel="noopener">{t["apoio_codigo"]}</a>'
-    return f'<section class="section centro" id="apoio"><h2>{t["h_apoio"]}</h2><p class="hero-sub">{html.escape(t["apoio"])}</p><div class="cta">{botoes}</div></section>\n'
+    """Apoio com código e, com PATROCINIO ligado, também com dinheiro."""
+    codigo = f'href="{REPO}/blob/main/CONTRIBUTING.md" rel="noopener">{t["apoio_codigo"]}</a>'
+    if PATROCINIO:
+        titulo, texto = t["h_apoio_dinheiro"], t["apoio_dinheiro"]
+        botoes = f'<a class="btn primary" href="{SPONSORS}" rel="noopener">{t["apoio_btn"]}</a><a class="btn" {codigo}'
+    else:
+        titulo, texto = t["h_apoio"], t["apoio"]
+        botoes = f'<a class="btn primary" {codigo}'
+    return f'<section class="section centro" id="apoio"><h2>{titulo}</h2><p class="hero-sub">{html.escape(texto)}</p><div class="cta">{botoes}</div></section>\n'
 
 
 def pagina(idioma):

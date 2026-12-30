@@ -198,18 +198,45 @@ html:not(.dark-mode) .tela img.so-escuro { display: none; }
 .icone-link { margin-right: 0.35rem; vertical-align: -0.2em; }
 
 
-/* Tabela comparativa: rola para os lados em tela estreita, com a coluna dos critérios fixa e a do Nicska em destaque. */
-.tabela-rolagem { overflow-x: auto; margin-top: 2rem; border: 0.0625rem solid var(--border); border-radius: var(--radius); }
-.tabela { width: 100%; min-width: 52rem; border-collapse: collapse; font-size: 0.9rem; line-height: 1.4; }
-.tabela th, .tabela td { padding: 0.7rem 0.75rem; text-align: left; vertical-align: top; border-bottom: 0.0625rem solid var(--border); }
-.tabela tbody tr:last-child > * { border-bottom: 0; }
-.tabela thead th { background: var(--bg-raised); }
-.tabela th[scope="row"], .tabela thead th:first-child { position: sticky; left: 0; background: var(--bg-raised); min-width: 8rem; }
-.tabela thead th:nth-child(2), .tabela td:nth-child(2) { background: var(--bg-raised); font-weight: 600; box-shadow: inset 0.125rem 0 var(--gold), inset -0.125rem 0 var(--gold); }
-.tabela + .note, .tabela-rolagem + .note { margin-top: 1rem; }
-@media (max-width: 40rem) {
-  .tabela { min-width: 44rem; font-size: 0.8rem; }
-  .tabela th, .tabela td { padding: 0.55rem 0.5rem; }
-  .tabela th[scope="row"], .tabela thead th:first-child { min-width: 0; width: 6rem; }
+/* Tabela comparativa (o desenho da do site do Quetzalcóatl): coluna do Nicska destacada, estado com ícone e, em tela estreita ou em pé, um cartão
+   por critério. */
+:root { --hl-bg: #fceaea; --ok: #0f766e; --meio: #8a5c14; }
+html.dark-mode { --hl-bg: #2c2028; --ok: #4fd1c5; --meio: #e0a83e; }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.comparativo { width: min(75rem, 100vw - 2rem); margin-left: 50%; transform: translateX(-50%); }
+.tabela-rolagem { margin-top: 1.5rem; }
+.tabela { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.45; }
+.tabela th, .tabela td { padding: 0.75rem; text-align: left; vertical-align: top; border-bottom: 0.0625rem solid var(--border); }
+.tabela thead th { color: var(--gold); border-bottom-width: 0.125rem; }
+.tabela thead a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.tabela thead th { vertical-align: middle; }
+.tabela td { color: var(--text-dim); }
+.tabela .col-n { background: var(--hl-bg); color: var(--text); }
+.tabela thead .col-n { border-top: 0.1875rem solid var(--gold); }
+.tabela .quando > * { border-top: 0.125rem solid var(--border); }
+.st { font-weight: 600; }
+.st svg { width: 1em; height: 1em; vertical-align: -0.125em; margin-right: 0.4em; }
+.st-ok { color: var(--ok); }
+.st-meio { color: var(--meio); }
+.st-nao { color: var(--gold); }
+.st-ni { color: var(--text-dim); }
+.legenda { margin: 1rem 0 0; text-align: center; color: var(--text-dim); font-size: 0.85rem; }
+.legenda .st { margin-left: 0.25rem; }
+.comparativo .note { margin-top: 1.25rem; }
+.fontes { display: none; }
+
+@media (max-width: 60rem), (orientation: portrait) {
+  .tabela, .tabela tbody, .tabela tr, .tabela th, .tabela td { display: block; }
+  .tabela thead { position: absolute; width: 0.0625rem; height: 0.0625rem; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .tabela tbody { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr)); gap: 1rem; }
+  .tabela tbody tr { border: 0.0625rem solid var(--border); border-radius: var(--radius); background: var(--bg-raised); overflow: hidden; }
+  .tabela tbody th { font-size: 1rem; }
+  .tabela td { padding: 0.55rem 0.75rem; border-bottom: 0; font-size: 0.9rem; }
+  .tabela td::before { content: attr(data-label); content: attr(data-label) / ""; display: block; font-size: 0.8rem; font-weight: 600; color: var(--gold); }
+  .tabela .quando > * { border-top: 0; }
+  /* Quem navega pelo teclado chega aos links do cabeçalho escondido: enquanto o foco está neles, ele aparece. */
+  .tabela thead:focus-within { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; margin-bottom: 1rem; }
+  /* Sem o cabeçalho, os links das páginas dos apps vão para debaixo da nota. */
+  .fontes { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 1rem; margin: 0.5rem 0 0; font-size: 0.85rem; }
+  .fontes a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 }
-.tabela thead th a { display: inline-flex; align-items: center; min-height: 2.75rem; }

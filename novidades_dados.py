@@ -12,6 +12,13 @@ def versao(numero, data, pt, en, es):
 
 
 VERSOES = [
+    versao("0.1.16", "2026-12-30",
+           ("Versão de teste: silêncio durante o timer e mais aparelhos compatíveis.",
+            "Opção para silenciar o celular enquanto o timer está armado, sem calar o apito; ao parar, tudo volta como estava.", "Funciona também em celulares com Android de 32 bits, como alguns Galaxy A13."),
+           ("Test version: silence while timing and more compatible phones.",
+            "Option to silence the phone while the timer is armed, without muting the beep; when it stops, everything goes back to how it was.", "Now also runs on phones with 32-bit Android, such as some Galaxy A13."),
+           ("Versión de prueba: silencio durante el timer y más teléfonos compatibles.",
+            "Opción para silenciar el teléfono mientras el timer está armado, sin silenciar el pitido; al parar, todo vuelve como estaba.", "Funciona también en teléfonos con Android de 32 bits, como algunos Galaxy A13.")),
     versao("0.1.15", "2026-12-29",
            ("Treino com par time, sensibilidade calibrada e metas por percurso.",
             "Par time para treinar sem microfone.", "Calibre a sensibilidade informando quantos tiros deu.", "Meta de tempo e de hit factor em cada percurso.",

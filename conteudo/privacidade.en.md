@@ -19,6 +19,7 @@ Nicska is a free, open-source (MIT) shot timer app for sport shooting. This poli
 - **Foreground service** (`FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MICROPHONE` and `FOREGROUND_SERVICE_MEDIA_PLAYBACK`): to keep listening and play the beep with the app in the background or the screen locked.
 - **Camera** (`CAMERA`): only in the "Audio + video" mode, when you tap Standby.
 - **Notifications** (`POST_NOTIFICATIONS`): to show the notification while the timer listens. **Keeping the device awake** (`WAKE_LOCK`) and **audio settings** (`MODIFY_AUDIO_SETTINGS`): so the beep and the listening do not fail during an attempt.
+- **Do Not Disturb access** (`ACCESS_NOTIFICATION_POLICY`): only if you turn on the option to silence the phone while the timer is armed and grant access in Android settings. The app turns Do Not Disturb on and off again when it stops; it does not read your notifications.
 - **Vibration** (`VIBRATE`) and **motion sensor** (no permission): vibration cues and the optional start by tapping the phone.
 
 ## When something leaves the device

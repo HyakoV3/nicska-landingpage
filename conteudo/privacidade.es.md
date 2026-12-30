@@ -19,6 +19,7 @@ Nicska es una aplicación gratuita y de código abierto (MIT) de cronómetro de 
 - **Servicio en primer plano** (`FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MICROPHONE` y `FOREGROUND_SERVICE_MEDIA_PLAYBACK`): seguir escuchando y reproducir el pitido con la app en segundo plano o la pantalla bloqueada.
 - **Cámara** (`CAMERA`): solo en el modo "Audio + video", cuando toca Standby.
 - **Notificaciones** (`POST_NOTIFICATIONS`): mostrar la notificación mientras el cronómetro escucha. **Mantener el dispositivo despierto** (`WAKE_LOCK`) y **ajustes de audio** (`MODIFY_AUDIO_SETTINGS`): para que el pitido y la escucha no fallen en medio del intento.
+- **Acceso a No molestar** (`ACCESS_NOTIFICATION_POLICY`): solo si activas la opción de silenciar el teléfono mientras el timer está armado y concedes el acceso en los ajustes de Android. La app activa No molestar y lo desactiva al parar; no lee tus notificaciones.
 - **Vibración** (`VIBRATE`) y **sensor de movimiento** (sin permiso): avisos por vibración y la función opcional de iniciar golpeando el teléfono.
 
 ## Cuándo algo sale del dispositivo

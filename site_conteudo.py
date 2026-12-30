@@ -23,9 +23,8 @@ T = {
         "h_priv": "Privacidade de verdade",
         "priv": "Sem conta, sem anúncios, sem rastreadores. O app nem pede a permissão de internet: seus tempos, áudios e vídeos ficam no aparelho e só saem quando você compartilha.",
         "priv_link": "Ler a política de privacidade",
-        "aviso": "Projeto independente, sem vínculo com a IPSC, a CBTP nem com fabricantes. Não é cronômetro oficial de prova: pela regra 9.10.1 da IPSC, só o timer de um Range Officer vale como tempo oficial. Use para treinar.",
         "h_apoio": "Apoie com código", "apoio": "O Nicska é gratuito e de código aberto. Se ele ajuda no seu treino, contribua com código: correções, traduções, ideias e testes no estande.", "h_apoio_dinheiro": "Apoie com código ou dinheiro", "apoio_dinheiro": "O Nicska é gratuito e de código aberto. Aceitamos doações de duas formas: com código (correções, traduções, ideias e testes no estande) ou com dinheiro, pelo GitHub Sponsors. É voluntário e nada muda no app.", "apoio_btn": "Doar dinheiro (Sponsors)", "apoio_codigo": "Contribuir com código",
-        "foot": "Licença MIT", "priv_desc": "Política de privacidade do Nicska: o app não acessa a internet e seus dados ficam no aparelho.", "priv_t": "Privacidade", "outros": "English · Español",
+        "rodape": ("Nicska é um app independente.", "Sem vínculo com a IPSC, a CBTP nem com fabricantes. Não é o cronômetro oficial de prova.", "Android e Google Play são marcas registradas da Google LLC; App Store é marca da Apple Inc."), "contato": "Contato", "rodape_links": "Links do rodapé", "priv_desc": "Política de privacidade do Nicska: o app não acessa a internet e seus dados ficam no aparelho.", "priv_t": "Privacidade", "outros": "English · Español",
     },
     "en": {
         "lang": "en", "base": "/en/", "caminho_priv": "/en/privacy/", "h_telas": "Inside the app",
@@ -49,9 +48,8 @@ T = {
         "h_priv": "Real privacy",
         "priv": "No account, no ads, no trackers. The app does not even request the internet permission: your times, audio and video stay on your device and leave only when you share them.",
         "priv_link": "Read the privacy policy",
-        "aviso": "Independent project, not affiliated with IPSC, CBTP or timer makers. Not an official match timer: under IPSC rule 9.10.1 only a Range Officer's timer gives the official time. Use it to train.",
         "h_apoio": "Support with code", "apoio": "Nicska is free and open source. If it helps your training, contribute code: fixes, translations, ideas and range testing.", "h_apoio_dinheiro": "Support with code or money", "apoio_dinheiro": "Nicska is free and open source. We accept donations in two ways: code (fixes, translations, ideas and range testing) or money, through GitHub Sponsors. It is voluntary and nothing changes in the app.", "apoio_btn": "Donate money (Sponsors)", "apoio_codigo": "Contribute code",
-        "foot": "MIT license", "priv_desc": "Nicska privacy policy: the app does not access the internet and your data stays on your device.", "priv_t": "Privacy", "outros": "Português · Español",
+        "rodape": ("Nicska is an independent app.", "Not affiliated with IPSC, CBTP or any manufacturer. It is not an official match timer.", "Android and Google Play are trademarks of Google LLC; App Store is a trademark of Apple Inc."), "contato": "Contact", "rodape_links": "Footer links", "priv_desc": "Nicska privacy policy: the app does not access the internet and your data stays on your device.", "priv_t": "Privacy", "outros": "Português · Español",
     },
     "es": {
         "lang": "es", "base": "/es/", "caminho_priv": "/es/privacidad/", "h_telas": "La app por dentro",
@@ -75,8 +73,7 @@ T = {
         "h_priv": "Privacidad de verdad",
         "priv": "Sin cuenta, sin anuncios, sin rastreadores. La app ni siquiera pide el permiso de internet: tus tiempos, audios y videos se quedan en el dispositivo y solo salen cuando los compartes.",
         "priv_link": "Leer la política de privacidad",
-        "aviso": "Proyecto independiente, sin vínculo con la IPSC, la CBTP ni con fabricantes. No es un cronómetro oficial de competencia: según la regla 9.10.1 de la IPSC solo el timer de un Range Officer da el tiempo oficial. Úsalo para entrenar.",
         "h_apoio": "Apoya con código", "apoio": "Nicska es gratuito y de código abierto. Si te ayuda en tu entrenamiento, contribuye con código: correcciones, traducciones, ideas y pruebas en el polígono.", "h_apoio_dinheiro": "Apoya con código o dinero", "apoio_dinheiro": "Nicska es gratuito y de código abierto. Aceptamos donaciones de dos formas: con código (correcciones, traducciones, ideas y pruebas en el polígono) o con dinero, en GitHub Sponsors. Es voluntario y nada cambia en la app.", "apoio_btn": "Donar dinero (Sponsors)", "apoio_codigo": "Contribuir con código",
-        "foot": "Licencia MIT", "priv_desc": "Política de privacidad de Nicska: la app no accede a internet y sus datos se quedan en el dispositivo.", "priv_t": "Privacidad", "outros": "Português · English",
+        "rodape": ("Nicska es una app independiente.", "Sin vínculo con la IPSC, la CBTP ni con fabricantes. No es el cronómetro oficial de competencia.", "Android y Google Play son marcas registradas de Google LLC; App Store es marca de Apple Inc."), "contato": "Contacto", "rodape_links": "Enlaces del pie", "priv_desc": "Política de privacidad de Nicska: la app no accede a internet y sus datos se quedan en el dispositivo.", "priv_t": "Privacidad", "outros": "Português · English",
     },
 }

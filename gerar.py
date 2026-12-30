@@ -89,10 +89,12 @@ def topo(p):
 
 
 def rodape(p, scripts=("theme",)):
+    """O desenho do rodapé do site do Biblioteca Musical: três linhas sobre o app e os links embaixo."""
     t = T[p.idioma]
     patrocinio = f'<a href="{SPONSORS}" rel="noopener">Sponsors</a>' if PATROCINIO else ""
-    links = f'<a href="{t["caminho_priv"]}">{t["priv_t"]}</a><a href="{REPO}">GitHub</a>{patrocinio}<a href="mailto:{EMAIL}">{EMAIL}</a>'
-    return f"""<footer class="footer"><p class="footer-aviso">© Nicska · {t['foot']}</p><nav class="footer-links">{links}</nav></footer>
+    links = f'<a href="{t["caminho_priv"]}">{t["priv_t"]}</a><a href="{REPO}">{svgs.GITHUB}GitHub</a>{patrocinio}<a href="mailto:{EMAIL}">{t["contato"]}: {EMAIL}</a>'
+    linhas = "<br>".join(html.escape(linha) for linha in t["rodape"])
+    return f"""<footer class="footer"><p class="footer-aviso">{linhas}</p><nav class="footer-links" aria-label="{t['rodape_links']}">{links}</nav></footer>
 {"".join(script(nome) for nome in scripts)}
 </body>
 </html>
@@ -188,7 +190,7 @@ def tabela_comparativa(idioma):
     linhas += linha(html.escape(q["titulo"]), [html.escape(frase) for frase in q["apps"]], ' class="quando"')
     legenda = " · ".join(icone_estado(estado) + html.escape(texto) for estado, texto in zip(("ok", "meio", "nao", "ni"), q["legenda"], strict=True))
     fontes = " · ".join(f'<a href="{PLAY}{pacote}" rel="noopener">{html.escape(nome)}</a>' for nome, pacote in APPS if pacote)
-    return f"""<section class="section comparativo" id="comparativo">{svgs.ESTADOS}<h2 id="comparativo-titulo">{c['titulo']}</h2><p class="hero-sub centro">{html.escape(c['intro'])}</p>
+    return f"""<section class="section comparativo" id="comparativo">{svgs.ESTADOS}<h2 id="comparativo-titulo">{c['titulo']}</h2>
 <p class="legenda">{legenda}</p>
 <div class="tabela-rolagem"><table class="tabela" role="table" aria-labelledby="comparativo-titulo">
 <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">{c['criterio']}</th>{nomes}</tr></thead>
@@ -217,8 +219,7 @@ def pagina(idioma):
     p = Pagina(idioma, t["titulo"], t["desc"], "base")
     return cabeca(p) + topo(p) + f"""<main>
 {heroi(t)}{recursos(t)}{carrossel(idioma)}{tabela_comparativa(idioma)}<section class="section centro"><h2>{t['h_priv']}</h2><p class="hero-sub">{html.escape(t['priv'])} <a href="{t['caminho_priv']}">{t['priv_link']}</a>.</p></section>
-{apoio(t)}<p class="note centro">{html.escape(t['aviso'])}</p>
-</main>
+{apoio(t)}</main>
 """ + rodape(p, ("theme", "carousel"))
 
 

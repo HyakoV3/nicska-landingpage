@@ -89,10 +89,12 @@ def topo(p):
 
 
 def rodape(p, scripts=("theme",)):
+    """O desenho do rodapé do site do Biblioteca Musical: três linhas sobre o app e os links embaixo."""
     t = T[p.idioma]
     patrocinio = f'<a href="{SPONSORS}" rel="noopener">Sponsors</a>' if PATROCINIO else ""
-    links = f'<a href="{t["caminho_priv"]}">{t["priv_t"]}</a><a href="{REPO}">GitHub</a>{patrocinio}<a href="mailto:{EMAIL}">{EMAIL}</a>'
-    return f"""<footer class="footer"><p class="footer-aviso">© Nicska · {t['foot']}</p><nav class="footer-links">{links}</nav></footer>
+    links = f'<a href="{t["caminho_priv"]}">{t["priv_t"]}</a><a href="{REPO}">{svgs.GITHUB}GitHub</a>{patrocinio}<a href="mailto:{EMAIL}">{t["contato"]}: {EMAIL}</a>'
+    linhas = "<br>".join(html.escape(linha) for linha in t["rodape"])
+    return f"""<footer class="footer"><p class="footer-aviso">{linhas}</p><nav class="footer-links" aria-label="{t['rodape_links']}">{links}</nav></footer>
 {"".join(script(nome) for nome in scripts)}
 </body>
 </html>
@@ -217,8 +219,7 @@ def pagina(idioma):
     p = Pagina(idioma, t["titulo"], t["desc"], "base")
     return cabeca(p) + topo(p) + f"""<main>
 {heroi(t)}{recursos(t)}{carrossel(idioma)}{tabela_comparativa(idioma)}<section class="section centro"><h2>{t['h_priv']}</h2><p class="hero-sub">{html.escape(t['priv'])} <a href="{t['caminho_priv']}">{t['priv_link']}</a>.</p></section>
-{apoio(t)}<p class="note centro">{html.escape(t['aviso'])}</p>
-</main>
+{apoio(t)}</main>
 """ + rodape(p, ("theme", "carousel"))
 
 

@@ -222,7 +222,6 @@ html.dark-mode { --hl-bg: #2c2028; --ok: #4fd1c5; --meio: #e0a83e; }
 .st-ni { color: var(--text-dim); }
 .legenda { margin: 1rem 0 0; text-align: center; color: var(--text-dim); font-size: 0.85rem; }
 .legenda .st { margin-left: 0.25rem; }
-.comparativo .note { margin-top: 1.25rem; }
 .fontes { display: none; }
 
 @media (max-width: 60rem), (orientation: portrait) {

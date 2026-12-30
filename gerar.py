@@ -12,7 +12,7 @@ from typing import NamedTuple
 
 import novidades
 import svgs
-from comparativo import APPS, CONSULTA, ESTADOS, LINHAS, PLAY, QUANDO, TEXTOS
+from comparativo import APPS, ESTADOS, LINHAS, PLAY, QUANDO, TEXTOS
 from site_conteudo import T
 from site_markdown import md_para_html
 
@@ -200,7 +200,6 @@ def tabela_comparativa(idioma):
 <tbody role="rowgroup">
 {linhas}</tbody>
 </table></div>
-<p class="note centro">{html.escape(c['nota'].format(data=CONSULTA[idioma]))}<a href="mailto:{EMAIL}">{EMAIL}</a></p>
 <p class="fontes">{fontes}</p></section>
 """
 

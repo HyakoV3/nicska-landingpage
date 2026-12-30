@@ -188,7 +188,7 @@ def tabela_comparativa(idioma):
     linhas += linha(html.escape(q["titulo"]), [html.escape(frase) for frase in q["apps"]], ' class="quando"')
     legenda = " · ".join(icone_estado(estado) + html.escape(texto) for estado, texto in zip(("ok", "meio", "nao", "ni"), q["legenda"], strict=True))
     fontes = " · ".join(f'<a href="{PLAY}{pacote}" rel="noopener">{html.escape(nome)}</a>' for nome, pacote in APPS if pacote)
-    return f"""<section class="section comparativo" id="comparativo">{svgs.ESTADOS}<h2 id="comparativo-titulo">{c['titulo']}</h2><p class="hero-sub centro">{html.escape(c['intro'])}</p>
+    return f"""<section class="section comparativo" id="comparativo">{svgs.ESTADOS}<h2 id="comparativo-titulo">{c['titulo']}</h2>
 <p class="legenda">{legenda}</p>
 <div class="tabela-rolagem"><table class="tabela" role="table" aria-labelledby="comparativo-titulo">
 <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">{c['criterio']}</th>{nomes}</tr></thead>

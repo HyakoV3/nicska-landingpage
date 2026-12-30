@@ -1,12 +1,12 @@
 # Política de privacidad de Nicska
 
-*Última actualización: 2026-12-29.*
+*Última actualización: 2026-12-30.*
 
 Nicska es una aplicación gratuita y de código abierto (MIT) de cronómetro de tiro deportivo (shot timer). Esta política dice qué hace con sus datos: **casi nada sale de su dispositivo**.
 
 ## Qué guarda la app, y dónde
 - **Intentos, recorridos, historial, puntuación y preferencias:** solo en el almacenamiento del dispositivo (IndexedDB y `localStorage` de la app).
-- **Audio de los intentos** (grabado mientras el cronómetro escucha, para detectar el pitido y los disparos) y, si activa el modo "Audio + video", **video del intento**: solo en el dispositivo, fuera de la copia de seguridad de Android y del archivo JSON de respaldo. Puede borrarlos en cualquier momento, y la retención por espacio y plazo (Ajustes → Retención) borra los antiguos.
+- **Audio de los intentos** (grabado mientras el cronómetro escucha, para detectar el pitido y los disparos) y, si activa el modo "Audio + video", **video del intento**: solo en el dispositivo, fuera de la copia de seguridad de Android y del archivo JSON de respaldo. Solo entran en la **copia completa** (`.zip`) si usted la exporta (los videos, solo si los marca). Puede borrarlos en cualquier momento, y la retención por espacio y plazo (Ajustes → Retención) borra los antiguos.
 - **Apodo y avatar del tirador** (opcionales): solo en el dispositivo.
 
 ## Qué NO hace la app
@@ -22,7 +22,7 @@ Nicska es una aplicación gratuita y de código abierto (MIT) de cronómetro de 
 - **Vibración** (`VIBRATE`) y **sensor de movimiento** (sin permiso): avisos por vibración y la función opcional de iniciar golpeando el teléfono.
 
 ## Cuándo algo sale del dispositivo
-Solo cuando **usted** toca compartir o exportar (audio, video, respaldo JSON o subtítulos) y elige la aplicación de destino en la hoja del sistema; a partir de ahí valen las reglas de esa aplicación.
+Solo cuando **usted** toca compartir o exportar (audio, video, respaldo JSON, copia completa `.zip` o subtítulos) y elige la aplicación de destino en la hoja del sistema; a partir de ahí valen las reglas de esa aplicación.
 
 ## Al filmar y grabar
 Al grabar audio o video en el campo de tiro, otras personas pueden aparecer o ser oídas. Avise a quienes estén cerca y respete las reglas del club y la legislación local sobre imagen y voz.

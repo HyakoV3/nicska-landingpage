@@ -31,7 +31,7 @@ class TesteGerar(unittest.TestCase):
         with mock.patch.dict(gerar.LOJAS, {"play": "https://play.example/x"}):
             pagina = gerar.pagina("en")
         self.assertIn('<a class="btn" href="https://play.example/x" rel="noopener">Google Play</a>\n', pagina)
-        self.assertIn('<span class="btn" aria-disabled="true" role="link"><small>Coming soon</small>App Store</span>\n', pagina)
+        self.assertNotIn('App Store', pagina)
 
     def test_markdown(self):
         md = ("# Título *com* `código`\n\n## Seção\n- item **forte**\n- [link](https://a.b/c)\n"

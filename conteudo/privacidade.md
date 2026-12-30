@@ -1,12 +1,12 @@
 # Política de privacidade do Nicska
 
-*Última atualização: 2026-12-29.*
+*Última atualização: 2026-12-30.*
 
 O Nicska é um aplicativo gratuito e de código aberto (MIT) de cronômetro de tiro esportivo (shot timer). Esta política diz o que ele faz com os seus dados: **quase nada sai do seu aparelho**.
 
 ## O que o app guarda, e onde
 - **Tentativas, percursos, histórico, pontuação e preferências:** só no armazenamento do aparelho (IndexedDB e `localStorage` do app).
-- **Áudio das tentativas** (gravado enquanto o cronômetro escuta, para detectar o apito e os disparos) e, se você ativar o modo "Áudio + vídeo", **vídeo da tentativa**: só no aparelho, fora do backup do Android e do arquivo JSON de backup. Você pode apagá-los a qualquer momento, e a retenção por espaço e prazo (Ajustes → Retenção) apaga os antigos.
+- **Áudio das tentativas** (gravado enquanto o cronômetro escuta, para detectar o apito e os disparos) e, se você ativar o modo "Áudio + vídeo", **vídeo da tentativa**: só no aparelho, fora do backup do Android e do arquivo JSON de backup. Eles só entram no **backup completo** (`.zip`) se você o exportar (os vídeos, só se você marcar). Você pode apagá-los a qualquer momento, e a retenção por espaço e prazo (Ajustes → Retenção) apaga os antigos.
 - **Apelido e avatar do atirador** (opcionais): só no aparelho.
 
 ## O que o app NÃO faz
@@ -22,7 +22,7 @@ O Nicska é um aplicativo gratuito e de código aberto (MIT) de cronômetro de t
 - **Vibração** (`VIBRATE`) e **sensor de movimento** (sem permissão): avisos por vibração e o recurso opcional de iniciar batendo no celular.
 
 ## Quando algo sai do aparelho
-Somente quando **você** toca em compartilhar/exportar (áudio, vídeo, JSON de backup ou legenda) e escolhe o aplicativo de destino na folha do sistema; a partir daí valem as regras desse aplicativo.
+Somente quando **você** toca em compartilhar/exportar (áudio, vídeo, JSON de backup, backup completo `.zip` ou legenda) e escolhe o aplicativo de destino na folha do sistema; a partir daí valem as regras desse aplicativo.
 
 ## Atenção ao filmar e gravar
 Ao gravar áudio ou vídeo no estande, outras pessoas podem aparecer ou ser ouvidas. Avise quem estiver por perto e respeite as regras do clube e a legislação local sobre imagem e voz.

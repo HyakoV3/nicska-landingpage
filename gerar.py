@@ -22,7 +22,7 @@ EMAIL = "contato@nicska.app"
 REPO = "https://github.com/HyakoV3/nicska"
 SPONSORS = "https://github.com/sponsors/HyakoV3"
 PATROCINIO = False  # True volta a pedir dinheiro: botão do apoio, link no rodapé e os textos "_dinheiro"
-LOJAS = {"play": None, "appstore": None}  # troque None pela URL quando a loja publicar
+LOJAS = {"play": None}  # troque None pela URL quando a loja publicar
 NOMES = {"pt": "Português", "en": "English", "es": "Español"}
 TELAS = ("cronometro", "tentativas", "splits", "evolucao", "comparar", "opcoes", "par-time", "ajustes")
 TEMAS = (("so-escuro", "escuro"), ("so-claro", "claro"))
@@ -102,7 +102,7 @@ def rodape(p, scripts=("theme",)):
 
 
 def botao_loja(t, loja):
-    """O botão de uma loja (play, appstore): link se ela já publicou, "Em breve" se não."""
+    """O botão de uma loja (play): link se ela já publicou, "Em breve" se não."""
     rotulo, url = t[loja], LOJAS[loja]
     if url:
         return f'<a class="btn" href="{url}" rel="noopener">{rotulo}</a>'
@@ -110,15 +110,15 @@ def botao_loja(t, loja):
 
 
 def heroi(t):
-    botoes = f"""{botao_loja(t, 'play')}
-{botao_loja(t, 'appstore')}
-<a class="btn primary" href="{REPO}/releases/latest"><small>Android 7+</small>{t['apk']}</a>
+    botoes = f"""<a class="btn primary" href="{REPO}/releases/latest"><small>Android 7+ · arm64</small>{t['apk']}</a>
+{botao_loja(t, 'play')}
 <a class="btn" href="{REPO}"><small>MIT</small>{t['gh']}</a>"""
     return f"""<section class="hero">
 <img src="/img/icone.webp" alt="" class="hero-mark" width="180" height="180">
 <h1>{html.escape(t['tag'])}</h1>
 <p class="hero-sub">{html.escape(t['sub'])}</p>
 <div class="cta">{botoes}</div>
+<p class="note">{html.escape(t['teste'])}</p>
 </section>
 """
 

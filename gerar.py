@@ -236,11 +236,12 @@ def privacidade(idioma):
 def nao_encontrada():
     """A página de erro 404: a mesma cara do site, com o caminho de volta nos três idiomas."""
     t = T["pt"]
-    p = Pagina("pt", "Página não encontrada · Nicska", t["desc"], "base")
+    p = Pagina("pt", "404 · Nicska", t["desc"], "base")
     cabecalho = "\n".join(linha for linha in cabeca(p).split("\n") if 'rel="canonical"' not in linha and 'property="og:' not in linha)
     voltar = "".join(f'<a class="btn" href="{T[i]["base"]}" lang="{T[i]["lang"]}">{T[i]["voltar"]}</a>' for i in T)
-    corpo = f'<main id="conteudo"><section class="section centro"><h1>404</h1><p class="hero-sub">{t["nao_achei"]}</p><div class="cta">{voltar}</div></section></main>\n'
-    return cabecalho.replace("<head>", '<head>\n<meta name="robots" content="noindex">') + topo(p) + corpo + rodape(p)
+    mensagens = "".join(f'<p class="hero-sub" lang="{T[i]["lang"]}">{T[i]["nao_achei"]}</p>' for i in T)
+    corpo = f'<main id="conteudo"><section class="section centro"><h1>404</h1>{mensagens}<div class="cta">{voltar}</div></section></main>\n'
+    return cabecalho.replace("<head>", '<head>\n<meta name="robots" content="noindex">') + topo(p).replace(' aria-current="true"', "") + corpo + rodape(p)
 
 
 def escrever(caminho, texto):

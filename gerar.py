@@ -33,7 +33,7 @@ class Pagina(NamedTuple):
     idioma: str
     titulo: str
     desc: str
-    chave: str  # "base" ou "caminho_priv": de qual página vêm os endereços nos outros idiomas
+    chave: str  # "base", "caminho_nov" ou "caminho_priv": de qual página vêm os endereços nos outros idiomas
 
 
 def com_versao(caminho):

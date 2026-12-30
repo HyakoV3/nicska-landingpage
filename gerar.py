@@ -170,6 +170,7 @@ def celula(app, conteudo):
 
 
 def linha(titulo, celulas, classe=""):
+    assert len(celulas) == len(APPS), titulo
     return f'<tr role="row"{classe}><th scope="row" role="rowheader">{titulo}</th>{"".join(celula(n, c) for n, c in enumerate(celulas))}</tr>\n'
 
 
@@ -184,8 +185,8 @@ def tabela_comparativa(idioma):
     c, q = TEXTOS[idioma], QUANDO[idioma]
     nomes = "".join(coluna(n, nome, pacote) for n, (nome, pacote) in enumerate(APPS))
     linhas = "".join(linha(c["linhas"][chave], [icone_estado(ESTADOS[v]) + html.escape(c["frases"][v]) for v in valores]) for chave, valores in LINHAS)
-    linhas += linha(q["titulo"], [html.escape(frase) for frase in q["apps"]], ' class="quando"')
-    legenda = " · ".join(icone_estado(estado) + texto for estado, texto in zip(("ok", "meio", "nao", "ni"), q["legenda"]))
+    linhas += linha(html.escape(q["titulo"]), [html.escape(frase) for frase in q["apps"]], ' class="quando"')
+    legenda = " · ".join(icone_estado(estado) + html.escape(texto) for estado, texto in zip(("ok", "meio", "nao", "ni"), q["legenda"], strict=True))
     fontes = " · ".join(f'<a href="{PLAY}{pacote}" rel="noopener">{html.escape(nome)}</a>' for nome, pacote in APPS if pacote)
     return f"""<section class="section comparativo" id="comparativo">{svgs.ESTADOS}<h2 id="comparativo-titulo">{c['titulo']}</h2><p class="hero-sub centro">{html.escape(c['intro'])}</p>
 <p class="legenda">{legenda}</p>

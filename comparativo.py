@@ -33,21 +33,21 @@ LINHAS = (
 
 TEXTOS = {
     "pt": {
-        "nav": "Comparar", "titulo": "Gratuito e de código aberto", "criterio": "Critério", "faixa": "Tabela comparativa: role para os lados",
+        "nav": "Comparar", "titulo": "Gratuito e de código aberto", "criterio": "Critério",
         "intro": "Tudo no Nicska é grátis, sem versão paga, e o código está no GitHub para quem quiser ler, mudar ou contribuir. Veja como ele se compara a outros apps de shot timer, inclusive no que eles têm e o Nicska ainda não.",
         "nota": "“Não informado”: a página do app na Google Play não diz. Fonte: a página oficial de cada app (o nome do app leva a ela), consultada em {data}. Se algo mudou ou está errado, avise: ",
         "linhas": {"preco": "Preço", "aberto": "Código aberto", "anuncios": "Anúncios", "conta": "Cadastro", "internet": "Internet e dados", "microfone": "Detecta tiros pelo microfone", "par": "Par time", "hf": "Hit factor", "video": "Vídeo", "relogio": "App de relógio", "timer_bt": "Timer Bluetooth externo", "play": "Na Google Play"},
         "frases": {"gratis": "Grátis", "sem_compras": "Grátis, sem compras", "pro": "Grátis; Pro em compra única", "compras": "Grátis, com compras no app", "assinatura": "Grátis; assinatura para os recursos premium", "mit": "Sim (MIT)", "ni": "Não informado", "sem": "Sem", "sem_permissao": "Nem pede a permissão de internet", "local": "Dados só no aparelho", "offline": "Não precisa de internet", "principal_offline": "Principais recursos sem internet", "parcial": "Sem sinal no estande; online em rankings e feedback", "nuvem": "Estatísticas e vídeos na nuvem", "sim": "Sim", "nao": "Não", "video_ou_timer": "Pelo áudio de vídeos ou por timer da marca", "no_pro": "No Pro", "com_tempos": "Com os tempos por cima", "grava": "Grava e revisa", "wear": "Wear OS", "garmin_wear": "Garmin e Wear OS", "sg": "Sim (Shooters Global)", "ainda_nao": "Ainda não (APK no GitHub)"},
     },
     "en": {
-        "nav": "Compare", "titulo": "Free and open source", "criterio": "Criterion", "faixa": "Comparison table: scroll sideways",
+        "nav": "Compare", "titulo": "Free and open source", "criterio": "Criterion",
         "intro": "Everything in Nicska is free, with no paid version, and the code is on GitHub for anyone to read, change or contribute. See how it compares with other shot timer apps, including what they have and Nicska does not yet.",
         "nota": "“Not stated”: the app's Google Play page does not say. Source: each app's official page (the app's name links to it), checked on {data}. If something changed or is wrong, tell us: ",
         "linhas": {"preco": "Price", "aberto": "Open source", "anuncios": "Ads", "conta": "Sign-up", "internet": "Internet and data", "microfone": "Detects shots by microphone", "par": "Par time", "hf": "Hit factor", "video": "Video", "relogio": "Watch app", "timer_bt": "External Bluetooth timer", "play": "On Google Play"},
         "frases": {"gratis": "Free", "sem_compras": "Free, no purchases", "pro": "Free; one-time Pro purchase", "compras": "Free, with in-app purchases", "assinatura": "Free; subscription for premium features", "mit": "Yes (MIT)", "ni": "Not stated", "sem": "None", "sem_permissao": "Does not even ask for internet permission", "local": "Data stays on the device", "offline": "No internet needed", "principal_offline": "Core features work offline", "parcial": "Works without signal; online for rankings and feedback", "nuvem": "Stats and videos in the cloud", "sim": "Yes", "nao": "No", "video_ou_timer": "From video audio or the brand's timer", "no_pro": "In Pro", "com_tempos": "With times overlaid", "grava": "Records and reviews", "wear": "Wear OS", "garmin_wear": "Garmin and Wear OS", "sg": "Yes (Shooters Global)", "ainda_nao": "Not yet (APK on GitHub)"},
     },
     "es": {
-        "nav": "Comparar", "titulo": "Gratuito y de código abierto", "criterio": "Criterio", "faixa": "Tabla comparativa: desplázate a los lados",
+        "nav": "Comparar", "titulo": "Gratuito y de código abierto", "criterio": "Criterio",
         "intro": "Todo en Nicska es gratis, sin versión de pago, y el código está en GitHub para quien quiera leerlo, cambiarlo o contribuir. Mira cómo se compara con otras apps de shot timer, también en lo que ellas tienen y Nicska todavía no.",
         "nota": "“No informado”: la página de la app en Google Play no lo dice. Fuente: la página oficial de cada app (el nombre de la app lleva a ella), consultada el {data}. Si algo cambió o está mal, avísanos: ",
         "linhas": {"preco": "Precio", "aberto": "Código abierto", "anuncios": "Anuncios", "conta": "Registro", "internet": "Internet y datos", "microfone": "Detecta disparos por el micrófono", "par": "Par time", "hf": "Hit factor", "video": "Video", "relogio": "App para reloj", "timer_bt": "Timer Bluetooth externo", "play": "En Google Play"},

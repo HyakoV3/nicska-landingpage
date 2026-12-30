@@ -1,12 +1,12 @@
 # Nicska privacy policy
 
-*Last updated: 2026-12-29.*
+*Last updated: 2026-12-30.*
 
 Nicska is a free, open-source (MIT) shot timer app for sport shooting. This policy says what it does with your data: **almost nothing leaves your device**.
 
 ## What the app stores, and where
 - **Attempts, drills, history, scores and preferences:** only in the device storage (the app's IndexedDB and `localStorage`).
-- **Attempt audio** (recorded while the timer listens, to detect the beep and the shots) and, if you turn on the "Audio + video" mode, **attempt video**: only on the device, kept out of the Android backup and of the JSON backup file. You can delete them at any time, and retention by space and age (Settings → Retention) deletes old ones.
+- **Attempt audio** (recorded while the timer listens, to detect the beep and the shots) and, if you turn on the "Audio + video" mode, **attempt video**: only on the device, kept out of the Android backup and of the JSON backup file. They only go into the **full backup** (`.zip`) if you export it (videos only if you choose). You can delete them at any time, and retention by space and age (Settings → Retention) deletes old ones.
 - **Shooter nickname and avatar** (optional): only on the device.
 
 ## What the app does NOT do
@@ -22,7 +22,7 @@ Nicska is a free, open-source (MIT) shot timer app for sport shooting. This poli
 - **Vibration** (`VIBRATE`) and **motion sensor** (no permission): vibration cues and the optional start by tapping the phone.
 
 ## When something leaves the device
-Only when **you** tap share or export (audio, video, JSON backup or caption) and choose the destination app in the system sheet; from then on that app's rules apply.
+Only when **you** tap share or export (audio, video, JSON backup, full `.zip` backup or caption) and choose the destination app in the system sheet; from then on that app's rules apply.
 
 ## Filming and recording
 When you record audio or video at the range, other people may appear or be heard. Tell those nearby and follow the club rules and the local laws on image and voice.

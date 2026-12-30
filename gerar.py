@@ -21,6 +21,7 @@ DOMINIO = "nicska.app"
 EMAIL = "contato@nicska.app"
 REPO = "https://github.com/HyakoV3/nicska"
 SPONSORS = "https://github.com/sponsors/HyakoV3"
+PATROCINIO = False  # True volta a pedir dinheiro: botão do apoio, link no rodapé e os textos "_dinheiro"
 LOJAS = {"play": None, "appstore": None}  # troque None pela URL quando a loja publicar
 NOMES = {"pt": "Português", "en": "English", "es": "Español"}
 TELAS = ("cronometro", "tentativas", "splits", "evolucao", "comparar", "opcoes", "par-time", "ajustes")
@@ -89,7 +90,8 @@ def topo(p):
 
 def rodape(p, scripts=("theme",)):
     t = T[p.idioma]
-    links = f'<a href="{t["caminho_priv"]}">{t["priv_t"]}</a><a href="{REPO}">GitHub</a><a href="{SPONSORS}" rel="noopener">Sponsors</a><a href="mailto:{EMAIL}">{EMAIL}</a>'
+    patrocinio = f'<a href="{SPONSORS}" rel="noopener">Sponsors</a>' if PATROCINIO else ""
+    links = f'<a href="{t["caminho_priv"]}">{t["priv_t"]}</a><a href="{REPO}">GitHub</a>{patrocinio}<a href="mailto:{EMAIL}">{EMAIL}</a>'
     return f"""<footer class="footer"><p class="footer-aviso">© Nicska · {t['foot']}</p><nav class="footer-links">{links}</nav></footer>
 {"".join(script(nome) for nome in scripts)}
 </body>
@@ -198,8 +200,15 @@ def tabela_comparativa(idioma):
 
 
 def apoio(t):
-    botoes = f'<a class="btn primary" href="{SPONSORS}" rel="noopener">{t["apoio_btn"]}</a><a class="btn" href="{REPO}/blob/main/CONTRIBUTING.md" rel="noopener">{t["apoio_codigo"]}</a>'
-    return f'<section class="section centro" id="apoio"><h2>{t["h_apoio"]}</h2><p class="hero-sub">{html.escape(t["apoio"])}</p><div class="cta">{botoes}</div></section>\n'
+    """Apoio com código e, com PATROCINIO ligado, também com dinheiro."""
+    codigo = f'href="{REPO}/blob/main/CONTRIBUTING.md" rel="noopener">{t["apoio_codigo"]}</a>'
+    if PATROCINIO:
+        titulo, texto = t["h_apoio_dinheiro"], t["apoio_dinheiro"]
+        botoes = f'<a class="btn primary" href="{SPONSORS}" rel="noopener">{t["apoio_btn"]}</a><a class="btn" {codigo}'
+    else:
+        titulo, texto = t["h_apoio"], t["apoio"]
+        botoes = f'<a class="btn primary" {codigo}'
+    return f'<section class="section centro" id="apoio"><h2>{titulo}</h2><p class="hero-sub">{html.escape(texto)}</p><div class="cta">{botoes}</div></section>\n'
 
 
 def pagina(idioma):

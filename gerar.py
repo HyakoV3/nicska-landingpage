@@ -55,6 +55,7 @@ def cabeca(p):
     t = T[p.idioma]
     url = f"https://{DOMINIO}{t[p.chave]}"
     alt = "".join(f'<link rel="alternate" hreflang="{i}" href="https://{DOMINIO}{T[i][p.chave]}">' for i in T)
+    alt += f'<link rel="alternate" hreflang="x-default" href="https://{DOMINIO}{T["pt"][p.chave]}">'
     return f"""<!doctype html>
 <html lang="{t['lang']}" {atributos_dos_textos(t, p.chave)}>
 <head>
@@ -67,7 +68,7 @@ def cabeca(p):
 <link rel="canonical" href="{url}">{alt}
 <link rel="icon" href="/favicon.ico" sizes="any">
 <meta property="og:type" content="website"><meta property="og:title" content="{html.escape(p.titulo)}"><meta property="og:description" content="{html.escape(p.desc)}">
-<meta property="og:image" content="https://{DOMINIO}/img/og.webp"><meta property="og:url" content="{url}">
+<meta property="og:image" content="https://{DOMINIO}/img/og.webp"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="{url}">
 <link rel="stylesheet" href="{com_versao("/style.css")}">
 </head>
 <body>
@@ -80,7 +81,8 @@ def topo(p):
         f'<a href="{T[i][p.chave]}" hreflang="{T[i]["lang"]}" lang="{T[i]["lang"]}" title="{n}"{" aria-current=\"true\"" if i == p.idioma else ""}>{i.upper()}</a>'
         for i, n in NOMES.items()
     )
-    return f"""<header class="topbar">
+    return f"""<a class="pular" href="#conteudo">{t['pular']}</a>
+<header class="topbar">
 <a href="{t['base']}" class="brand"><img src="/img/logo.webp" alt="" class="brand-mark" width="36" height="36"><span>Nicska</span></a>
 <nav class="topbar-nav" aria-label="Nicska"><a href="{t['base']}#recursos">{t['nav_rec']}</a><a href="{t['base']}#telas">{t['nav_telas']}</a><a href="{t['base']}#comparativo">{TEXTOS[p.idioma]['nav']}</a><a href="{t['caminho_priv']}">{t['priv_t']}</a><span class="lang" role="group" aria-label="{t['lang_rotulo']}">{idiomas}</span></nav>
 </header>
@@ -217,7 +219,7 @@ def apoio(t):
 def pagina(idioma):
     t = T[idioma]
     p = Pagina(idioma, t["titulo"], t["desc"], "base")
-    return cabeca(p) + topo(p) + f"""<main>
+    return cabeca(p) + topo(p) + f"""<main id="conteudo">
 {heroi(t)}{recursos(t)}{carrossel(idioma)}{tabela_comparativa(idioma)}<section class="section centro"><h2>{t['h_priv']}</h2><p class="hero-sub">{html.escape(t['priv'])} <a href="{t['caminho_priv']}">{t['priv_link']}</a>.</p></section>
 {apoio(t)}</main>
 """ + rodape(p, ("theme", "carousel"))
@@ -228,7 +230,17 @@ def privacidade(idioma):
     sufixo = "" if idioma == "pt" else f".{idioma}"
     texto = (RAIZ / "conteudo" / f"privacidade{sufixo}.md").read_text(encoding="utf-8")
     p = Pagina(idioma, f"{t['priv_t']} · Nicska", t["priv_desc"], "caminho_priv")
-    return cabeca(p) + topo(p) + f'<main><article class="prose">{md_para_html(texto)}</article></main>\n' + rodape(p)
+    return cabeca(p) + topo(p) + f'<main id="conteudo"><article class="prose">{md_para_html(texto)}</article></main>\n' + rodape(p)
+
+
+def nao_encontrada():
+    """A página de erro 404: a mesma cara do site, com o caminho de volta nos três idiomas."""
+    t = T["pt"]
+    p = Pagina("pt", "Página não encontrada · Nicska", t["desc"], "base")
+    cabecalho = "\n".join(linha for linha in cabeca(p).split("\n") if 'rel="canonical"' not in linha and 'property="og:' not in linha)
+    voltar = "".join(f'<a class="btn" href="{T[i]["base"]}" lang="{T[i]["lang"]}">{T[i]["voltar"]}</a>' for i in T)
+    corpo = f'<main id="conteudo"><section class="section centro"><h1>404</h1><p class="hero-sub">{t["nao_achei"]}</p><div class="cta">{voltar}</div></section></main>\n'
+    return cabecalho.replace("<head>", '<head>\n<meta name="robots" content="noindex">') + topo(p) + corpo + rodape(p)
 
 
 def escrever(caminho, texto):
@@ -242,6 +254,7 @@ def main():
     for idioma, t in T.items():
         escrever(t["base"], pagina(idioma))
         escrever(t["caminho_priv"], privacidade(idioma))
+    (SITE / "404.html").write_text(nao_encontrada(), encoding="utf-8")
     (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: https://{DOMINIO}/sitemap.xml\n", encoding="utf-8")
     urls = "".join(f"<url><loc>https://{DOMINIO}{t[chave]}</loc></url>" for chave in ("base", "caminho_priv") for t in T.values())
     (SITE / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n', encoding="utf-8")

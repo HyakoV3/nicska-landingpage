@@ -10,7 +10,7 @@ from unittest import mock
 import gerar
 
 RAIZ = Path(__file__).resolve().parent
-GERADOS = ["index.html", "en/index.html", "es/index.html", "privacidade/index.html", "en/privacy/index.html",
+GERADOS = ["404.html", "index.html", "en/index.html", "es/index.html", "privacidade/index.html", "en/privacy/index.html",
            "es/privacidad/index.html", "robots.txt", "sitemap.xml"]
 
 

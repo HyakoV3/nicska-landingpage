@@ -10,7 +10,7 @@ T = {
         "h1": "Nicska",
         "tag": "O shot timer de IPSC que você já tem no bolso.",
         "sub": "Dá o apito, escuta cada disparo e mostra o 1º tiro, os splits e o tempo total. Gratuito, de código aberto e sem internet.",
-        "play": "Google Play", "soon": "Em breve", "teste": "Versão de teste: ainda não validada no estande.", "apk": "Baixar o APK", "gh": "Código no GitHub",
+        "play": "Google Play", "soon": "Em breve", "pular": "Pular para o conteúdo", "voltar": "Voltar ao início", "nao_achei": "Esta página não existe.", "teste": "Versão de teste: ainda não validada no estande.", "apk": "Baixar o APK", "gh": "Código no GitHub",
         "h_rec": "O que ele faz",
         "rec": [
             ("Apito e atraso aleatório", "Standby, atraso sorteado e apito de 2700 Hz saturado. Voz “Standing by” opcional."),
@@ -35,7 +35,7 @@ T = {
         "h1": "Nicska",
         "tag": "The IPSC shot timer you already carry.",
         "sub": "It beeps, listens to every shot and shows the first shot, splits and total time. Free, open source and offline.",
-        "play": "Google Play", "soon": "Coming soon", "teste": "Test version: not yet validated at the range.", "apk": "Download the APK", "gh": "Source on GitHub",
+        "play": "Google Play", "soon": "Coming soon", "pular": "Skip to content", "voltar": "Back to home", "nao_achei": "This page does not exist.", "teste": "Test version: not yet validated at the range.", "apk": "Download the APK", "gh": "Source on GitHub",
         "h_rec": "What it does",
         "rec": [
             ("Random delay and beep", "Standby, a random delay and a saturated 2700 Hz beep. Optional “Standing by” voice."),
@@ -60,7 +60,7 @@ T = {
         "h1": "Nicska",
         "tag": "El cronómetro de tiro IPSC que ya llevas en el bolsillo.",
         "sub": "Da el pitido, escucha cada disparo y muestra el primer tiro, los parciales y el tiempo total. Gratis, de código abierto y sin internet.",
-        "play": "Google Play", "soon": "Próximamente", "teste": "Versión de prueba: aún no validada en el campo de tiro.", "apk": "Descargar el APK", "gh": "Código en GitHub",
+        "play": "Google Play", "soon": "Próximamente", "pular": "Saltar al contenido", "voltar": "Volver al inicio", "nao_achei": "Esta página no existe.", "teste": "Versión de prueba: aún no validada en el campo de tiro.", "apk": "Descargar el APK", "gh": "Código en GitHub",
         "h_rec": "Qué hace",
         "rec": [
             ("Pitido y retraso aleatorio", "Standby, retraso sorteado y pitido de 2700 Hz saturado. Voz “Standing by” opcional."),

@@ -82,7 +82,7 @@ main { max-width: var(--max-width); margin: 0 auto; padding: 0 1rem; }
 }
 .btn:hover { text-decoration: none; border-color: var(--link); }
 .btn.primary { background: var(--botao); border-color: var(--botao); color: #fff; }
-.btn small { margin-right: 0.45rem; font-weight: 500; opacity: 0.8; }
+.btn small { margin-right: 0.45rem; font-weight: 500; }
 .btn[aria-disabled="true"] { opacity: 0.7; }
 .note { color: var(--text-dim); font-size: 0.9rem; margin-top: 0.875rem; }
 
@@ -241,3 +241,7 @@ html.dark-mode { --hl-bg: #2c2028; --ok: #4fd1c5; --meio: #e0a83e; }
   .fontes a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 }
 .icone-link { width: 1.1em; height: 1.1em; margin-right: 0.35em; }
+/* Links no meio do texto não dependem só da cor; o "pular para o conteúdo" aparece quando recebe o foco. */
+main p a, .prose li a { text-decoration: underline; }
+.pular { position: absolute; left: -100rem; }
+.pular:focus { left: 0.5rem; top: 0.5rem; z-index: 10; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; background: var(--bg-raised); border-radius: var(--radius); }

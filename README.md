@@ -33,5 +33,6 @@ Dokploy, serviço Compose apontando para `./docker-compose.yml`, domínios `nics
 ## Novidades (a cada versão do app)
 
 1. Acrescente a versão no topo de `VERSOES`, em `novidades_dados.py` (resumo e itens curtos, em pt, en e es).
-2. `python3 importar_changelog.py ../nicska/CHANGELOG.md` (os detalhes técnicos; não edite `novidades_tecnico.py` à mão).
+2. `python3 importar_changelog.py ../nicska/CHANGELOG.md` (os detalhes técnicos; não edite `novidades_tecnico.py` à mão). Ele recusa a data de `novidades_dados.py` que difira da do CHANGELOG e deixa de fora os itens internos (ideia `I-NN`) ou do iOS, dizendo quantos pulou.
+   A lista é paginada: `POR_PAGINA` (10, em `novidades.py`) versões por página, em `/novidades/`, `/novidades/2/`..., e o gerador cria (e apaga, se sobrarem) as pastas sozinho. Cada página traz o sumário das suas versões e a navegação entre páginas.
 3. `python3 gerar.py` e abra a PR.

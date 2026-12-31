@@ -7,6 +7,7 @@ O estilo (site/style.css), o JavaScript (site/js/) e as imagens (site/img/) são
 """
 import hashlib
 import html
+import shutil
 from pathlib import Path
 from typing import NamedTuple
 
@@ -34,6 +35,12 @@ class Pagina(NamedTuple):
     titulo: str
     desc: str
     chave: str  # "base", "caminho_nov" ou "caminho_priv": de qual página vêm os endereços nos outros idiomas
+    numero: int = 1  # a página da lista de Novidades (1 é a base); os outros idiomas apontam para a mesma página N
+
+
+def endereco(idioma, chave, numero=1):
+    """O endereço da página nesse idioma; na Novidades, a página N."""
+    return novidades.caminho(T[idioma][chave], numero) if chave == "caminho_nov" else T[idioma][chave]
 
 
 def com_versao(caminho):
@@ -46,19 +53,19 @@ def script(nome):
     return f'<script src="{com_versao(f"/js/{nome}.js")}"></script>'
 
 
-def atributos_dos_textos(t, chave):
+def atributos_dos_textos(t, chave, numero=1):
     """O que o theme.js e o lang.js leem do <html>."""
-    enderecos = "".join(f' data-lang-{i}="{T[i][chave]}" data-sugestao-{i}="{html.escape(T[i]["sugestao"])}"' for i in T)
+    enderecos = "".join(f' data-lang-{i}="{endereco(i, chave, numero)}" data-sugestao-{i}="{html.escape(T[i]["sugestao"])}"' for i in T)
     return f'data-rotulo-claro="{t["tema_claro"]}" data-rotulo-escuro="{t["tema_escuro"]}" data-sugestao-fechar="{t["fechar"]}"{enderecos}'
 
 
 def cabeca(p):
     t = T[p.idioma]
-    url = f"https://{DOMINIO}{t[p.chave]}"
-    alt = "".join(f'<link rel="alternate" hreflang="{i}" href="https://{DOMINIO}{T[i][p.chave]}">' for i in T)
-    alt += f'<link rel="alternate" hreflang="x-default" href="https://{DOMINIO}{T["pt"][p.chave]}">'
+    url = f"https://{DOMINIO}{endereco(p.idioma, p.chave, p.numero)}"
+    alt = "".join(f'<link rel="alternate" hreflang="{i}" href="https://{DOMINIO}{endereco(i, p.chave, p.numero)}">' for i in T)
+    alt += f'<link rel="alternate" hreflang="x-default" href="https://{DOMINIO}{endereco("pt", p.chave, p.numero)}">'
     return f"""<!doctype html>
-<html lang="{t['lang']}" {atributos_dos_textos(t, p.chave)}>
+<html lang="{t['lang']}" {atributos_dos_textos(t, p.chave, p.numero)}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -79,7 +86,7 @@ def cabeca(p):
 def topo(p):
     t = T[p.idioma]
     idiomas = "".join(
-        f'<a href="{T[i][p.chave]}" hreflang="{T[i]["lang"]}" lang="{T[i]["lang"]}" title="{n}"{" aria-current=\"true\"" if i == p.idioma else ""}>{i.upper()}</a>'
+        f'<a href="{endereco(i, p.chave, p.numero)}" hreflang="{T[i]["lang"]}" lang="{T[i]["lang"]}" title="{n}"{" aria-current=\"true\"" if i == p.idioma else ""}>{i.upper()}</a>'
         for i, n in NOMES.items()
     )
     return f"""<a class="pular" href="#conteudo">{t['pular']}</a>
@@ -233,10 +240,22 @@ def privacidade(idioma):
     return cabeca(p) + topo(p) + f'<main id="conteudo"><article class="prose">{md_para_html(texto)}</article></main>\n' + rodape(p)
 
 
-def pagina_novidades(idioma):
+def pagina_novidades(idioma, numero=1):
     n = novidades.TEXTOS[idioma]
-    p = Pagina(idioma, f"{n['titulo']} · Nicska", n["desc"], "caminho_nov")
-    return cabeca(p) + topo(p) + f'<main id="conteudo">{novidades.corpo(idioma, REPO)}</main>\n' + rodape(p)
+    total = novidades.total_de_paginas()
+    titulo, desc = f"{n['titulo']} · Nicska", n["desc"]
+    if numero > 1:
+        titulo, desc = novidades.com_pagina(idioma, titulo, numero, total, True), novidades.com_pagina(idioma, desc, numero, total, False)
+    p = Pagina(idioma, titulo, desc, "caminho_nov", numero)
+    return cabeca(p) + topo(p) + f'<main id="conteudo">{novidades.corpo(idioma, REPO, T[idioma]["caminho_nov"], numero)}</main>\n' + rodape(p)
+
+
+def apagar_paginas_sobrando(idioma):
+    """Se a Novidades encolher, as pastas de página que sobraram (/novidades/3/) saem: o gerador só escrevia, nunca apagava."""
+    base = SITE / T[idioma]["caminho_nov"].strip("/")
+    for pasta in base.iterdir() if base.is_dir() else []:
+        if pasta.is_dir() and pasta.name.isdigit() and int(pasta.name) > novidades.total_de_paginas():
+            shutil.rmtree(pasta)
 
 
 def nao_encontrada():
@@ -261,10 +280,14 @@ def main():
     for idioma, t in T.items():
         escrever(t["base"], pagina(idioma))
         escrever(t["caminho_priv"], privacidade(idioma))
-        escrever(t["caminho_nov"], pagina_novidades(idioma))
+        for numero in range(1, novidades.total_de_paginas() + 1):
+            escrever(novidades.caminho(t["caminho_nov"], numero), pagina_novidades(idioma, numero))
+        apagar_paginas_sobrando(idioma)
     (SITE / "404.html").write_text(nao_encontrada(), encoding="utf-8")
     (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: https://{DOMINIO}/sitemap.xml\n", encoding="utf-8")
-    urls = "".join(f"<url><loc>https://{DOMINIO}{t[chave]}</loc></url>" for chave in ("base", "caminho_nov", "caminho_priv") for t in T.values())
+    enderecos = [t[chave] for chave in ("base", "caminho_priv") for t in T.values()]
+    enderecos += [novidades.caminho(t["caminho_nov"], n) for t in T.values() for n in range(1, novidades.total_de_paginas() + 1)]
+    urls = "".join(f"<url><loc>https://{DOMINIO}{e}</loc></url>" for e in enderecos)
     (SITE / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n', encoding="utf-8")
     print("site/ gerado")
 

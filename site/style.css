@@ -251,7 +251,17 @@ main p a, .prose li a { text-decoration: underline; }
 .novidades time { color: var(--text-dim); font-size: 0.92rem; }
 .novidades .resumo { margin: 0.75rem 0; font-weight: 600; }
 .novidades .tecnico { border: 0.0625rem solid var(--border); border-radius: var(--radius); background: var(--bg-raised); padding: 0 1rem; }
-.novidades .tecnico summary { display: flex; align-items: center; min-height: 2.75rem; color: var(--text-dim); font-weight: 600; cursor: pointer; }
+.novidades .tecnico summary { display: list-item; list-style-position: inside; min-height: 2.75rem; box-sizing: border-box; padding: 0.625rem 0; line-height: 1.5; color: var(--text-dim); font-weight: 600; cursor: pointer; }
+/* Sumário da página: as (até) 10 versões numa linha só; o texto encolhe com a largura da tela. */
+.novidades .sumario { margin: 1.25rem 0; padding: 0.8rem 1.1rem; border: 0.0625rem solid var(--border); border-radius: var(--radius); background: var(--bg-raised); }
+.novidades .sumario-titulo { margin: 0 0 0.4rem; color: var(--gold); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.novidades .sumario ul { display: flex; flex-wrap: nowrap; gap: 0.2rem; margin: 0; padding: 0; list-style: none; }
+.novidades .sumario li { flex: 1 1 0; min-width: 0; max-width: 4.5rem; }
+.novidades .sumario a { display: flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0; border: 0.0625rem solid var(--border); border-radius: 0.5rem; font-size: clamp(0.58rem, 2.7vw, 0.9rem); font-variant-numeric: tabular-nums; }
+.novidades .paginacao { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; margin: 1.25rem 0; }
+.novidades .paginacao ul { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0; padding: 0; list-style: none; }
+.novidades .paginacao a { display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; padding: 0 0.6rem; border: 0.0625rem solid var(--border); border-radius: var(--radius); }
+.novidades .paginacao a[aria-current="page"] { border-color: var(--gold); color: var(--gold); font-weight: 700; }
 .novidades .tecnico summary:focus-visible { outline: 0.1875rem solid var(--link); }
 .novidades .tecnico h3 { margin: 0.5rem 0 0; font-size: 0.95rem; color: var(--gold); }
 .novidades .tecnico ul { font-size: 0.92rem; overflow-wrap: anywhere; }

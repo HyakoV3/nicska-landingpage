@@ -24,4 +24,6 @@ jobs:
           docker run -d --name site -p 8080:80 "$(docker compose config --images)"
           trap 'docker rm -f site >/dev/null' EXIT
           curl -fsS -o /dev/null --retry 10 --retry-all-errors --retry-delay 1 http://127.0.0.1:8080/
-          for p in /en/ /es/ /privacidade/ /en/privacy/ /es/privacidad/ /style.css; do curl -fsS -o /dev/null "http://127.0.0.1:8080$p"; done
+          # Além das páginas fixas, cada endereço do sitemap (inclui as páginas da Novidades).
+          urls=$(grep -o '<loc>[^<]*</loc>' site/sitemap.xml | sed -E 's#<loc>https?://[^/]+(/.*)</loc>#\1#')
+          for p in /en/ /es/ /privacidade/ /en/privacy/ /es/privacidad/ /style.css $urls; do curl -fsS -o /dev/null "http://127.0.0.1:8080$p"; done

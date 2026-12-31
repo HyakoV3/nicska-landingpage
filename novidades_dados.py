@@ -12,6 +12,13 @@ def versao(numero, data, pt, en, es):
 
 
 VERSOES = [
+    versao("0.1.17", "2026-12-30",
+           ("Versão de teste: botão Voltar mais seguro.",
+            "O Voltar agora volta um passo; na tela inicial, toque duas vezes para sair.", "Com o timer ou o par time rodando, o Voltar não fecha o app.", "Segurar um botão não seleciona mais o texto."),
+           ("Test version: a safer Back button.",
+            "Back now goes back one step; on the home screen, press twice to exit.", "While the timer or par time is running, Back does not close the app.", "Long-pressing a button no longer selects its text."),
+           ("Versión de prueba: botón Atrás más seguro.",
+            "Atrás ahora retrocede un paso; en la pantalla inicial, púlsalo dos veces para salir.", "Con el timer o el par time en marcha, Atrás no cierra la app.", "Mantener pulsado un botón ya no selecciona el texto.")),
     versao("0.1.16", "2026-12-30",
            ("Versão de teste: silêncio durante o timer e mais aparelhos compatíveis.",
             "Opção para silenciar o celular enquanto o timer está armado, sem calar o apito; ao parar, tudo volta como estava.", "Funciona também em celulares com Android de 32 bits, como alguns Galaxy A13."),
